@@ -41,6 +41,7 @@ npm run start   # inicia a versão compilada após o build
 - `src/app/page.tsx`: página da rota inicial (`/`).
 - `src/app/layout.tsx`: estrutura compartilhada pelas páginas.
 - `src/app/globals.css`: estilos globais.
+- `src/styles/tokens.css`: variáveis visuais compartilhadas; consulte [tokens e padrões visuais](docs/tokens-visuais.md).
 - `public/`: arquivos estáticos.
 
 O Next.js usa pastas e arquivos em `src/app` para definir rotas. A organização de componentes e serviços será detalhada conforme as funcionalidades forem planejadas.
