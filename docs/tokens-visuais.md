@@ -10,6 +10,7 @@ Use nomes semânticos em vez de repetir valores hexadecimais nos componentes. Az
 | --- | --- | --- |
 | Fundo da aplicação | `--color-background` | `#f7f9fc` |
 | Superfície principal / sutil | `--color-surface` / `--color-surface-subtle` | `#ffffff` / `#eef4fb` |
+| Superfície desabilitada | `--color-disabled-surface` | `#f0f1f2` |
 | Texto / texto secundário | `--color-text` / `--color-text-muted` | `#0e2140` / `#526176` |
 | Borda / borda sutil | `--color-border` / `--color-border-subtle` | `#c4d0df` / `#dce3ec` |
 | Ação principal / hover | `--color-primary` / `--color-primary-hover` | `#1759a7` / `#104581` |
