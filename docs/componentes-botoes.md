@@ -1,6 +1,6 @@
 # Botões
 
-O componente `Button`, em `src/components/ui/Button.tsx`, oferece as variações `primary` (padrão), `secondary` e `icon`. Ele aceita os atributos nativos de `button`, como `onClick`, `type` e `disabled`. O tipo padrão é `button`, para não enviar formulários acidentalmente; use `type="submit"` quando essa for a intenção.
+O componente `Button`, em `src/components/ui/Button.tsx`, oferece as variações `primary` (padrão), `secondary`, `text` e `icon`. A variação `text` é uma ação discreta, como tentar novamente após um erro. Ele aceita os atributos nativos de `button`, como `onClick`, `type` e `disabled`. O tipo padrão é `button`, para não enviar formulários acidentalmente; use `type="submit"` quando essa for a intenção.
 
 O visual usa bordas discretas, leve elevação e cantos arredondados. A ação principal tem fundo azul; as variantes secundária e de ícone usam fundo claro. O foco permanece visível e a animação respeita a preferência por movimento reduzido.
 
