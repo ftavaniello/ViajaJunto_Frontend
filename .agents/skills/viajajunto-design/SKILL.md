@@ -23,5 +23,6 @@ Use esta skill ao planejar ou alterar telas e componentes do frontend. Trate as 
 - Diferencie o que o protótipo demonstra do que existe na API. Consulte a documentação atual do backend para campos, permissões e respostas; registre lacunas em vez de inventar comportamentos.
 - Nas funcionalidades implementadas, use os endpoints reais e nunca apresente dados fictícios como dados reais. Se a API estiver indisponível ou faltar uma rota, mostre um estado claro e registre a dependência; componentes visuais isolados não equivalem a uma funcionalidade integrada.
 - Considere os papéis de criador, editor e visualizador nas telas de viagem. Não adicione funcionalidades fora do escopo acordado apenas por existirem no backend.
+- Antes de implementar uma interface, verifique os componentes existentes e reutilize-os quando atenderem à necessidade. Se faltar um componente compartilhável ou for necessário ampliar um existente, informe essa necessidade e proponha uma issue ou uma alteração adequada ao escopo da tarefa.
 - Ao implementar, siga as convenções existentes de Next.js e os componentes e tokens já acordados. Se ainda não houver uma decisão visual, proponha uma solução coerente e registre a escolha para revisão do grupo.
 - Revise a interface em tamanhos de tela relevantes e relate somente verificações realmente executadas.
