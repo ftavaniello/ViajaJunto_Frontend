@@ -8,7 +8,7 @@ type CommonProps = Omit<ComponentPropsWithoutRef<"button">, "children"> & {
 
 type ButtonProps = CommonProps &
   (
-    | { variant?: "primary" | "secondary" }
+    | { variant?: "primary" | "secondary" | "text" }
     | { variant: "icon"; "aria-label": string }
   );
 
