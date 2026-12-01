@@ -112,14 +112,13 @@
 
 /* Current page: color plus a bar, so it does not rely on color alone. */
 .navLink[aria-current="page"] {
-  background: var(--color-surface-subtle);
-  box-shadow: inset 3px 0 0 var(--color-primary);
+  background: transparent;
+  box-shadow: inset 2px 0 0 var(--color-primary);
   color: var(--color-primary);
 }
 
-.actionButton {
-  width: 100%;
-  text-decoration: none;
+.navLink[aria-current="page"]:hover {
+  background: var(--color-surface-subtle);
 }
 
 .actions {
@@ -158,7 +157,7 @@
     flex: 1;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     padding: 0;
     border-top: 0;
   }
@@ -169,10 +168,8 @@
   }
 
   .navLink[aria-current="page"] {
-    box-shadow: inset 0 -3px 0 var(--color-primary);
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 -2px 0 var(--color-primary);
   }
 
-  .actionButton {
-    width: auto;
-  }
 }
