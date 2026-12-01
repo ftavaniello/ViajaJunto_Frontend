@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 
 export default function CamposPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header>
         <p className={styles.eyebrow}>ViajaJunto · Componentes</p>
         <h1>Campos de formulário</h1>
@@ -26,6 +26,6 @@ export default function CamposPage() {
         </div>
         <p>Use Tab para percorrer os campos e o controle de senha.</p>
       </section>
-    </main>
+    </div>
   );
 }

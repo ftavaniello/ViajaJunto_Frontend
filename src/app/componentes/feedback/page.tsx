@@ -9,7 +9,7 @@ export default function FeedbackPage() {
   const [message, setMessage] = useState("");
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header>
         <p className={styles.eyebrow}>ViajaJunto · Componentes</p>
         <h1>Estados de feedback</h1>
@@ -31,6 +31,6 @@ export default function FeedbackPage() {
         <h2 id="empty-title">Conteúdo vazio</h2>
         <EmptyState title="Nenhuma viagem encontrada" description="Quando houver viagens, elas aparecerão aqui." />
       </section>
-    </main>
+    </div>
   );
 }

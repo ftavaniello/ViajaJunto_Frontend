@@ -10,7 +10,7 @@ export default function DialogosPage() {
   const [message, setMessage] = useState("");
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <p className={styles.eyebrow}>ViajaJunto · Componentes</p>
       <h1>Diálogo central</h1>
       <p>Exemplo isolado de confirmação, sem alterações em dados.</p>
@@ -32,6 +32,6 @@ export default function DialogosPage() {
       >
         <p>Este diálogo demonstra uma confirmação. Você pode fechar pelo botão, por Cancelar ou pela tecla Esc.</p>
       </Dialog>
-    </main>
+    </div>
   );
 }
