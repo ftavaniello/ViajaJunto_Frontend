@@ -1,6 +1,6 @@
 # ViajaJunto — Frontend
 
-Base do frontend do ViajaJunto, criada com Next.js (App Router), React e TypeScript. As telas e a integração com o backend serão desenvolvidas nas próximas etapas.
+Base do frontend do ViajaJunto, criada com Next.js (App Router), React e TypeScript.
 
 ## Pré-requisitos
 
@@ -26,11 +26,49 @@ O backend também usa a porta 3000 por padrão. Para executar os dois na mesma m
 npm run dev -- --port 5173
 ```
 
-Então acesse [http://localhost:5173](http://localhost:5173). A origem `http://localhost:5173` já consta na configuração CORS padrão do backend. A integração com a API será configurada posteriormente.
+Então acesse [http://localhost:5173](http://localhost:5173).
+
+## Configuração da API
+
+O endereço do backend vem da variável `NEXT_PUBLIC_API_URL`. Para configurar localmente:
+
+1. Copie `.env.example` para `.env.local` (este arquivo não é versionado).
+2. Ajuste `NEXT_PUBLIC_API_URL` se o backend não estiver em `http://localhost:3000`. Não coloque `/` no final.
+3. Reinicie o `npm run dev`. Variáveis `NEXT_PUBLIC_*` são lidas apenas na inicialização e no build.
+
+Se a variável não estiver definida, a primeira chamada à API falha com um erro explicando o que configurar.
+
+Para chamadas feitas pelo navegador, o backend precisa liberar a origem do frontend via CORS (por exemplo, `http://localhost:5173`). Sem isso, o navegador bloqueia a resposta e o frontend exibe o erro de conexão.
+
+### Como chamar o backend
+
+Use o cliente compartilhado em `src/lib/api`:
+
+```ts
+import { api, isApiError } from "@/lib/api";
+
+try {
+  const trips = await api.get<Trip[]>("/trips");
+  await api.post("/trips", { name: "Praia" }, { token }); // rota autenticada
+} catch (error) {
+  if (isApiError(error)) {
+    // error.kind: "network" | "timeout" | "http" | "parse"
+    // error.status: código HTTP (quando houver)
+    // error.message: mensagem pronta para exibir ao usuário
+    // error.details: mensagens de validação do backend (quando houver)
+  }
+}
+```
+
+- Respostas JSON são convertidas automaticamente; respostas de texto retornam `string`; respostas vazias (204) retornam `undefined`.
+- `token` é enviado como `Authorization: Bearer <token>`.
+- Toda requisição tem limite de 10 segundos (`timeoutMs` altera o valor).
+- Erros 5xx nunca exibem o conteúdo enviado pelo servidor; uma mensagem genérica é usada.
 
 ## Outros comandos
 
 ```bash
+npm test        # executa os testes (Vitest)
 npm run lint    # verifica o código com ESLint
 npm run build   # compila a versão de produção
 npm run start   # inicia a versão compilada após o build
@@ -41,6 +79,7 @@ npm run start   # inicia a versão compilada após o build
 - `src/app/page.tsx`: página da rota inicial (`/`).
 - `src/app/layout.tsx`: estrutura compartilhada pelas páginas.
 - `src/app/globals.css`: estilos globais.
+- `src/lib/api/`: cliente compartilhado para chamadas ao backend.
 - `public/`: arquivos estáticos.
 
 O Next.js usa pastas e arquivos em `src/app` para definir rotas. A organização de componentes e serviços será detalhada conforme as funcionalidades forem planejadas.
