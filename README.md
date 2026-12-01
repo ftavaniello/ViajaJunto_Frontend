@@ -80,6 +80,10 @@ npm run start   # inicia a versão compilada após o build
 - `src/app/layout.tsx`: estrutura compartilhada pelas páginas.
 - `src/app/globals.css`: estilos globais.
 - `src/lib/api/`: cliente compartilhado para chamadas ao backend.
+- `src/styles/tokens.css`: variáveis visuais compartilhadas; consulte [tokens e padrões visuais](docs/tokens-visuais.md).
+- `src/components/ui/Button.tsx`: botão compartilhado; consulte [uso e demonstração](docs/componentes-botoes.md).
+- `src/components/ui/Dialog.tsx`: diálogo central; consulte [uso e demonstração](docs/componentes-dialogos.md).
+- `src/components/ui/Feedback.tsx`: estados de feedback; consulte [uso e demonstração](docs/componentes-feedback.md).
 - `public/`: arquivos estáticos.
 
 O Next.js usa pastas e arquivos em `src/app` para definir rotas. A organização de componentes e serviços será detalhada conforme as funcionalidades forem planejadas.
