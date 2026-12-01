@@ -89,6 +89,7 @@ npm run start   # inicia a versão compilada após o build
 - `src/components/ui/Card.tsx`: cards e grade de cards; consulte [uso e demonstração](docs/componentes-cards.md).
 - `src/components/ui/Dialog.tsx`: diálogo central; consulte [uso e demonstração](docs/componentes-dialogos.md).
 - `src/components/ui/Feedback.tsx`: estados de feedback; consulte [uso e demonstração](docs/componentes-feedback.md).
+- `tests/`: todos os testes (Vitest), espelhando a estrutura de `src/`. Por exemplo, o teste de `src/components/ui/Button.tsx` fica em `tests/components/ui/Button.test.tsx`. `tests/setup.ts` prepara o ambiente e `tests/fixtures/` guarda dados de exemplo usados só nos testes. Testes de componentes (`.test.tsx`) rodam em jsdom com Testing Library; os demais (`.test.ts`), em Node.
 - `public/`: arquivos estáticos.
 
 O Next.js usa pastas e arquivos em `src/app` para definir rotas. A organização de componentes e serviços será detalhada conforme as funcionalidades forem planejadas.

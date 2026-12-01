@@ -24,7 +24,7 @@ export function CatalogDetail({ id, kind }: { id: string; kind: CatalogKind }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    api.get<Detail>(`/api/${kind}/${encodeURIComponent(id)}/details`, { signal: controller.signal })
+    api.get<Detail>(`/${kind}/${encodeURIComponent(id)}/details`, { signal: controller.signal })
       .then((result) => { setDetail(result); setError(false); })
       .catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
@@ -34,7 +34,7 @@ export function CatalogDetail({ id, kind }: { id: string; kind: CatalogKind }) {
     if (kind !== "destinations") return;
     const controller = new AbortController();
     const params = new URLSearchParams({ destinationId: id, page: String(page), limit: "9" });
-    api.get<CatalogPage>(`/api/tourist-spots?${params}`, { signal: controller.signal })
+    api.get<CatalogPage>(`/tourist-spots?${params}`, { signal: controller.signal })
       .then((result) => { setSpots(result); setSpotsError(false); })
       .catch(() => { if (!controller.signal.aborted) setSpotsError(true); });
     return () => controller.abort();

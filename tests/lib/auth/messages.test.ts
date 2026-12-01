@@ -5,7 +5,7 @@ import {
   EMAIL_IN_USE_MESSAGE,
   INVALID_CREDENTIALS_MESSAGE,
   UNEXPECTED_ERROR_MESSAGE,
-} from "./messages";
+} from "@/lib/auth/messages";
 
 function httpError(status: number, message = "English text from the backend") {
   return new ApiError("http", message, { status });

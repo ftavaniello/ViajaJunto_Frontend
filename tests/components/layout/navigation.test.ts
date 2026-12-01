@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getInitials, getNavigation, isActivePath, ROUTES } from "./navigation";
+import { getInitials, getNavigation, isActivePath, ROUTES } from "@/components/layout/navigation";
 
 const user = { id: "1", name: "Ana Souza Lima", email: "ana@example.com" };
 

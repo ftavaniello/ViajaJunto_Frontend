@@ -9,7 +9,7 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   api: { get },
 }));
 
-const { getSession } = await import("./session");
+const { getSession } = await import("@/lib/auth/session");
 
 afterEach(() => {
   vi.clearAllMocks();

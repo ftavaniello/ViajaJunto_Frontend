@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateLogin, validateRegister } from "./validation";
+import { validateLogin, validateRegister } from "@/lib/auth/validation";
 
 const validRegister = { name: "Ana Souza", email: "ana@example.com", password: "viaja-junto-2026" };
 

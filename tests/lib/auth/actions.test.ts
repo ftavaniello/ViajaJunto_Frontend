@@ -18,8 +18,8 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   api: { post, get: vi.fn() },
 }));
 
-const { login, logout, register } = await import("./actions");
-const { SESSION_COOKIE } = await import("./session");
+const { login, logout, register } = await import("@/lib/auth/actions");
+const { SESSION_COOKIE } = await import("@/lib/auth/session");
 
 function form(fields: Record<string, string>): FormData {
   const data = new FormData();
