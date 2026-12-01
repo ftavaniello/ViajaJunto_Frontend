@@ -1,0 +1,37 @@
+.body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+/* Content area shared by every page; pages define their own width and spacing. */
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.content:focus {
+  outline: none;
+}
+
+/* Hidden until focused with the keyboard (first Tab on the page). */
+.skipLink {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+  transform: none;
+}

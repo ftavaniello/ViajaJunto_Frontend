@@ -8,7 +8,7 @@ export default function BotoesPage() {
   const [message, setMessage] = useState("");
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header>
         <p className={styles.eyebrow}>ViajaJunto · Componentes</p>
         <h1>Botões</h1>
@@ -43,6 +43,6 @@ export default function BotoesPage() {
         </div>
         <p>Use a tecla Tab para visualizar o foco nas ações disponíveis.</p>
       </section>
-    </main>
+    </div>
   );
 }
