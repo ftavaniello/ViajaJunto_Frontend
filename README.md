@@ -77,7 +77,9 @@ npm run start   # inicia a versão compilada após o build
 ## Estrutura inicial
 
 - `src/app/page.tsx`: página da rota inicial (`/`).
-- `src/app/layout.tsx`: estrutura compartilhada pelas páginas.
+- `src/app/layout.tsx`: estrutura compartilhada pelas páginas (cabeçalho e área de conteúdo); consulte [layout e navegação](docs/layout-navegacao.md).
+- `src/components/layout/`: cabeçalho e regras de navegação.
+- `src/lib/auth/session.ts`: ponto único para obter o usuário autenticado.
 - `src/app/globals.css`: estilos globais.
 - `src/lib/api/`: cliente compartilhado para chamadas ao backend.
 - `src/styles/tokens.css`: variáveis visuais compartilhadas; consulte [tokens e padrões visuais](docs/tokens-visuais.md).
