@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { SessionUser } from "@/lib/auth/session";
-import buttonStyles from "@/components/ui/Button.module.css";
 import { getNavigation, isActivePath, ROUTES, type NavAction } from "./navigation";
 import styles from "./AppHeader.module.css";
 
@@ -45,21 +44,12 @@ function ActionLink({ action, active }: { action: NavAction; active: boolean }) 
 
   switch (action.kind) {
     case "login":
-      return (
-        <Link
-          href={action.href}
-          aria-current={current}
-          className={cx(buttonStyles.button, buttonStyles.secondary, styles.actionButton)}
-        >
-          {action.label}
-        </Link>
-      );
     case "register":
       return (
         <Link
           href={action.href}
           aria-current={current}
-          className={cx(buttonStyles.button, buttonStyles.primary, styles.actionButton)}
+          className={styles.navLink}
         >
           {action.label}
         </Link>

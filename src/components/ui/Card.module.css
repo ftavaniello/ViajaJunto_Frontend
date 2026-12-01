@@ -94,7 +94,6 @@
 
 .interactive:hover .titleLink {
   color: var(--color-primary);
-  text-decoration: underline;
 }
 
 /* Focus ring drawn on the whole card while the title link has keyboard focus. */
