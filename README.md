@@ -84,6 +84,7 @@ npm run start   # inicia a versão compilada após o build
 - `src/lib/api/`: cliente compartilhado para chamadas ao backend.
 - `src/styles/tokens.css`: variáveis visuais compartilhadas; consulte [tokens e padrões visuais](docs/tokens-visuais.md).
 - `src/components/ui/Button.tsx`: botão compartilhado; consulte [uso e demonstração](docs/componentes-botoes.md).
+- `src/components/ui/Card.tsx`: cards e grade de cards; consulte [uso e demonstração](docs/componentes-cards.md).
 - `src/components/ui/Dialog.tsx`: diálogo central; consulte [uso e demonstração](docs/componentes-dialogos.md).
 - `src/components/ui/Feedback.tsx`: estados de feedback; consulte [uso e demonstração](docs/componentes-feedback.md).
 - `public/`: arquivos estáticos.
