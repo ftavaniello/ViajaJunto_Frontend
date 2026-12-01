@@ -47,7 +47,8 @@ export const TIMEOUT_ERROR_MESSAGE =
   "O servidor demorou para responder. Tente novamente.";
 export const PARSE_ERROR_MESSAGE = "Resposta inesperada do servidor.";
 
-function defaultMessageFor(status: number): string {
+/** User-facing message for an HTTP status, without the backend's text. */
+export function defaultMessageFor(status: number): string {
   if (status >= 500) return SERVER_ERROR_MESSAGE;
   return DEFAULT_HTTP_MESSAGES[status] ?? UNKNOWN_ERROR_MESSAGE;
 }

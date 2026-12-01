@@ -105,6 +105,17 @@
   text-decoration: none;
 }
 
+/* Logout is a form button styled like the other header links. */
+.navButton {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+
 .navLink:hover {
   background: var(--color-surface-subtle);
   color: var(--color-primary-hover);

@@ -11,11 +11,11 @@ describe("getNavigation", () => {
     expect(nav.actions.map((action) => action.label)).toEqual(["Entrar", "Criar conta"]);
   });
 
-  it("offers Explorar, Minhas viagens, notificações and conta to signed-in users", () => {
+  it("offers Explorar, Minhas viagens, notificações, conta and Sair to signed-in users", () => {
     const nav = getNavigation(user);
 
     expect(nav.links.map((link) => link.label)).toEqual(["Explorar", "Minhas viagens"]);
-    expect(nav.actions.map((action) => action.kind)).toEqual(["notifications", "account"]);
+    expect(nav.actions.map((action) => action.kind)).toEqual(["notifications", "account", "logout"]);
   });
 
   it("never shows access options to signed-in users", () => {
@@ -23,6 +23,12 @@ describe("getNavigation", () => {
 
     expect(kinds).not.toContain("login");
     expect(kinds).not.toContain("register");
+  });
+
+  it("never offers Sair to visitors", () => {
+    const kinds = getNavigation(null).actions.map((action) => action.kind);
+
+    expect(kinds).not.toContain("logout");
   });
 
   it("uses the user's initials for the account action", () => {
