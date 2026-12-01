@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { logout } from "@/lib/auth/actions";
 import type { SessionUser } from "@/lib/auth/session";
 import { getNavigation, isActivePath, ROUTES, type NavAction } from "./navigation";
 import styles from "./AppHeader.module.css";
@@ -39,8 +40,18 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-function ActionLink({ action, active }: { action: NavAction; active: boolean }) {
-  const current = active ? "page" : undefined;
+function ActionLink({ action, pathname }: { action: NavAction; pathname: string }) {
+  if (action.kind === "logout") {
+    return (
+      <form action={logout}>
+        <button type="submit" className={cx(styles.navLink, styles.navButton)}>
+          {action.label}
+        </button>
+      </form>
+    );
+  }
+
+  const current = isActivePath(pathname, action.href) ? "page" : undefined;
 
   switch (action.kind) {
     case "login":
@@ -139,7 +150,7 @@ export function AppHeader({ user }: AppHeaderProps) {
           <ul className={cx(styles.list, styles.actions)} aria-label={user ? "Sua conta" : "Acesso"}>
             {actions.map((action) => (
               <li key={action.kind}>
-                <ActionLink action={action} active={isActivePath(pathname, action.href)} />
+                <ActionLink action={action} pathname={pathname} />
               </li>
             ))}
           </ul>

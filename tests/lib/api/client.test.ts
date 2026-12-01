@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { api, apiRequest } from "./client";
-import { ApiError } from "./errors";
+import { api, apiRequest } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/errors";
 
 const BASE_URL = "http://api.test";
 

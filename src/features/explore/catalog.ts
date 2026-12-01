@@ -23,7 +23,7 @@ export function catalogPath(kind: CatalogKind, query: string, page: number): str
   const params = new URLSearchParams({ page: String(page), limit: "9" });
   const trimmed = query.trim();
   if (trimmed) params.set("q", trimmed);
-  return `/api/${kind}?${params.toString()}`;
+  return `/${kind}?${params.toString()}`;
 }
 
 export function listCatalog(kind: CatalogKind, query: string, page: number, signal?: AbortSignal) {

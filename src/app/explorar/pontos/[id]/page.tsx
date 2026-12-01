@@ -1,6 +1,10 @@
-import { CatalogDetail } from "@/features/explore/CatalogDetail";
+import { Suspense } from "react";
+import { CatalogDetailFallback, CatalogDetailRoute } from "@/features/explore/CatalogDetailRoute";
 
-export default async function TouristSpotPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  return <CatalogDetail id={id} kind="tourist-spots" />;
+export default function TouristSpotPage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <Suspense fallback={<CatalogDetailFallback />}>
+      <CatalogDetailRoute params={params} kind="tourist-spots" />
+    </Suspense>
+  );
 }

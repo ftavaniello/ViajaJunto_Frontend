@@ -7,7 +7,9 @@ export type NavLink = {
 
 export type NavAction =
   | { kind: "login" | "register" | "notifications"; href: string; label: string }
-  | { kind: "account"; href: string; label: string; initials: string };
+  | { kind: "account"; href: string; label: string; initials: string }
+  /** Submits the logout Server Action instead of navigating. */
+  | { kind: "logout"; label: string };
 
 export type Navigation = {
   /** Main sections, shown as navigation links. */
@@ -59,6 +61,7 @@ export function getNavigation(user: SessionUser | null): Navigation {
         label: "Conta",
         initials: getInitials(user.name),
       },
+      { kind: "logout", label: "Sair" },
     ],
   };
 }
