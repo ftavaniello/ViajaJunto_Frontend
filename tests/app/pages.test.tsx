@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import { use } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 // The route files only compose components tested on their own; these tests check each
@@ -10,8 +11,13 @@ vi.mock("@/components/auth/RedirectIfSignedIn", () => ({
   RedirectIfSignedIn: ({ children }: { children: React.ReactNode }) => children,
 }));
 vi.mock("@/features/explore/ExplorePage", () => ({ ExplorePage: () => <p>tela explorar</p> }));
-vi.mock("@/features/explore/CatalogDetail", () => ({
-  CatalogDetail: ({ id, kind }: { id: string; kind: string }) => <p>{`detalhe ${kind} ${id}`}</p>,
+// The real CatalogDetailRoute is an async Server Component, which the test renderer cannot
+// mount; this stand-in reads params the same way (suspending until it resolves).
+vi.mock("@/features/explore/CatalogDetailRoute", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/features/explore/CatalogDetailRoute")>()),
+  CatalogDetailRoute: ({ params, kind }: { params: Promise<{ id: string }>; kind: string }) => (
+    <p>{`detalhe ${kind} ${use(params).id}`}</p>
+  ),
 }));
 
 const EntrarPage = (await import("@/app/entrar/page")).default;
@@ -53,14 +59,25 @@ describe("/explorar", () => {
     expect(screen.getByText("tela explorar")).toBeTruthy();
   });
 
-  it("passes the destination id from the URL to the details screen", async () => {
-    render(await DestinationPage({ params: Promise.resolve({ id: "d1" }) }));
+  it("shows a loading state while the destination id is read, then the details", async () => {
+    let resolve: (params: { id: string }) => void = () => {};
+    const params = new Promise<{ id: string }>((r) => (resolve = r));
+    // The page suspends while reading params, so React requires an awaited act().
+    await act(async () => {
+      render(<DestinationPage params={params} />);
+    });
 
+    expect(screen.getByRole("status").textContent).toBe("Carregando lugar...");
+
+    await act(async () => resolve({ id: "d1" }));
     expect(screen.getByText("detalhe destinations d1")).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
   });
 
   it("passes the tourist spot id from the URL to the details screen", async () => {
-    render(await TouristSpotPage({ params: Promise.resolve({ id: "p1" }) }));
+    await act(async () => {
+      render(<TouristSpotPage params={Promise.resolve({ id: "p1" })} />);
+    });
 
     expect(screen.getByText("detalhe tourist-spots p1")).toBeTruthy();
   });
