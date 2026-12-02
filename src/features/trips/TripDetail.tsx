@@ -61,7 +61,7 @@ export async function TripDetail({ id, section }: { id: string; section?: string
       </nav>
       <section className={styles.section} aria-labelledby="trip-section-title">
         <h2 id="trip-section-title">{current.label}</h2>
-        {current.id === "participantes" ? <Participants tripId={trip.id} creatorId={trip.createdBy} isOwner={trip.role === "OWNER"} /> : current.id === "roteiro" ? <Itinerary tripId={trip.id} currency={trip.currency} canEdit={trip.role !== "VIEWER"} /> : <Budget tripId={trip.id} canEdit={trip.role !== "VIEWER"} />}
+        {current.id === "participantes" ? <Participants tripId={trip.id} creatorId={trip.createdBy} isOwner={trip.role === "OWNER"} /> : current.id === "roteiro" ? <Itinerary tripId={trip.id} currency={trip.currency} canEdit={trip.role !== "VIEWER"} /> : <Budget tripId={trip.id} creatorId={trip.createdBy} canEdit={trip.role !== "VIEWER"} />}
       </section>
     </>}
   </main>;
