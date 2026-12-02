@@ -94,4 +94,5 @@ Cabeçalho e navegação; botões e campos de formulário; diálogos; cards de v
 - Detalhar filtros, formulário de avaliações e fluxo de adicionar ponto ao roteiro.
 - Alinhar com o backend recuperação de senha e pontos turísticos sem destino associado.
 - Decidir prioridade de moderação, exclusão de conta e recursos de despesas disponíveis na API. Pagamentos, reservas, chat e divisão de custos constam como fora do escopo no documento de requisitos original; a existência de rotas adicionais não altera o escopo por si só.
-- Escolher tons finais de azul e amarelo, tipografia e biblioteca de mapas; verificar contraste e direitos das fontes antes de uso.
+- Escolher tons finais de azul e amarelo e a tipografia; verificar contraste e direitos das fontes antes de uso.
+- Mapas: os detalhes de destino e de ponto turístico usam Leaflet (`react-leaflet`) com imagens do OpenStreetMap, a partir da `latitude` e `longitude` da API, sem mudanças no backend. O uso gratuito das imagens exige manter a atribuição visível. Confirmar a escolha com o grupo antes de usar mapas em outras telas, como Países visitados.
