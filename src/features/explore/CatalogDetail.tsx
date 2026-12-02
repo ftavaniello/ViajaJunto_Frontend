@@ -8,6 +8,7 @@ import { api } from "@/lib/api/client";
 import { Button } from "@/components/ui/Button";
 import { CardGrid } from "@/components/ui/Card";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/Feedback";
+import { FavoriteButton } from "@/features/favorites/FavoriteButton";
 import { CatalogCard } from "./CatalogCard";
 import {
   categoryLabels,
@@ -112,6 +113,7 @@ function DetailHeader({ detail, kind }: { detail: CatalogDetailData; kind: Catal
         ) : (
           <span className={styles.ratingCount}>Ainda sem avaliações</span>
         )}
+        <FavoriteButton kind={kind} id={detail.id} name={detail.name} />
       </div>
     </header>
   );

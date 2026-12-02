@@ -44,6 +44,12 @@ Mostrar nome, foto, categoria, nota, descrição, endereço e localização quan
 
 API: `GET /tourist-spots/:id/details`, `GET /reviews?touristSpotId=` e `POST /reviews`.
 
+### Favoritos
+
+Destinos e pontos turísticos salvos pela pessoa, em duas seções com cards e paginação, como no Explorar. Um botão Favoritar nos cards e nos detalhes salva ou remove o lugar. A tela é acessada pelo cabeçalho e exige login. Detalhes em [favoritos](favoritos.md).
+
+API: `GET /favorites/ids`, `GET /favorites/destinations`, `GET /favorites/tourist-spots` e `PUT`/`DELETE /favorites/{destinations|tourist-spots}/:id`.
+
 ## Viagens
 
 ### Minhas viagens

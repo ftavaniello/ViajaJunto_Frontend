@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { use } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -11,6 +11,12 @@ vi.mock("@/components/auth/RedirectIfSignedIn", () => ({
   RedirectIfSignedIn: ({ children }: { children: React.ReactNode }) => children,
 }));
 vi.mock("@/features/explore/ExplorePage", () => ({ ExplorePage: () => <p>tela explorar</p> }));
+// FavoritesProvider loads the user's favorites through a Server Action; FavoritesProvider.test.tsx covers it.
+vi.mock("@/features/favorites/FavoritesProvider", () => ({
+  FavoritesProvider: ({ children }: { children: React.ReactNode }) => <div data-testid="favoritos">{children}</div>,
+}));
+// The real FavoritesRoute is an async Server Component that reads the session; FavoritesRoute.test.tsx covers it.
+vi.mock("@/features/favorites/FavoritesRoute", () => ({ FavoritesRoute: () => <p>tela favoritos</p> }));
 // The real CatalogDetailRoute is an async Server Component, which the test renderer cannot
 // mount; this stand-in reads params the same way (suspending until it resolves).
 vi.mock("@/features/explore/CatalogDetailRoute", async (importOriginal) => ({
@@ -28,6 +34,8 @@ const ExplorarPage = (await import("@/app/explorar/page")).default;
 const DestinationPage = (await import("@/app/explorar/destinos/[id]/page")).default;
 const TouristSpotPage = (await import("@/app/explorar/pontos/[id]/page")).default;
 const HomePage = (await import("@/app/page")).default;
+const FavoritosPage = (await import("@/app/favoritos/page")).default;
+const favoritosMetadata = (await import("@/app/favoritos/page")).metadata;
 
 describe("/entrar", () => {
   it("shows the login form with a link to sign up", () => {
@@ -53,10 +61,10 @@ describe("/criar-conta", () => {
 });
 
 describe("/explorar", () => {
-  it("renders the explore screen", () => {
+  it("renders the explore screen with the user's favorites", () => {
     render(<ExplorarPage />);
 
-    expect(screen.getByText("tela explorar")).toBeTruthy();
+    expect(within(screen.getByTestId("favoritos")).getByText("tela explorar")).toBeTruthy();
   });
 
   it("shows a loading state while the destination id is read, then the details", async () => {
@@ -79,7 +87,16 @@ describe("/explorar", () => {
       render(<TouristSpotPage params={Promise.resolve({ id: "p1" })} />);
     });
 
-    expect(screen.getByText("detalhe tourist-spots p1")).toBeTruthy();
+    expect(within(screen.getByTestId("favoritos")).getByText("detalhe tourist-spots p1")).toBeTruthy();
+  });
+});
+
+describe("/favoritos", () => {
+  it("renders the favorites screen", () => {
+    render(<FavoritosPage />);
+
+    expect(screen.getByText("tela favoritos")).toBeTruthy();
+    expect(favoritosMetadata.title).toBe("Favoritos | ViajaJunto");
   });
 });
 

@@ -20,7 +20,13 @@ vi.mock("@/features/explore/LocationMap", () => ({
   ),
 }));
 
+const { favorites } = vi.hoisted(() => ({
+  favorites: { getFavoriteIds: vi.fn(), setFavorite: vi.fn(), listFavorites: vi.fn() },
+}));
+vi.mock("@/features/favorites/actions", () => favorites);
+
 const { CatalogDetail } = await import("@/features/explore/CatalogDetail");
+const { FavoritesProvider } = await import("@/features/favorites/FavoritesProvider");
 
 const destination: CatalogDetailData = {
   ...catalogItem({
@@ -294,5 +300,29 @@ describe("CatalogDetail — errors", () => {
     await userEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
 
     await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: "Gramado" })).toBeTruthy());
+  });
+});
+
+describe("CatalogDetail — favorites", () => {
+  it("lets signed-in users save the place from the header", async () => {
+    routes({ details: async () => spot });
+    favorites.getFavoriteIds.mockResolvedValue({ data: { destinationIds: [], touristSpotIds: [] } });
+    favorites.setFavorite.mockResolvedValue({ data: true });
+    render(<FavoritesProvider><CatalogDetail id="p1" kind="tourist-spots" /></FavoritesProvider>);
+
+    await userEvent.click(await screen.findByRole("button", { name: "Salvar Lago Negro nos favoritos" }));
+
+    expect(favorites.setFavorite).toHaveBeenCalledWith("tourist-spots", "p1", true);
+    expect(await screen.findByRole("button", { name: "Remover Lago Negro dos favoritos" })).toBeTruthy();
+  });
+
+  it("shows no favorite button to visitors", async () => {
+    routes({});
+    favorites.getFavoriteIds.mockResolvedValue({ data: null });
+    render(<FavoritesProvider><CatalogDetail id="d1" kind="destinations" /></FavoritesProvider>);
+
+    await screen.findByRole("heading", { level: 1, name: "Gramado" });
+    await waitFor(() => expect(favorites.getFavoriteIds).toHaveBeenCalled());
+    expect(screen.queryByRole("button", { name: /favoritos/ })).toBeNull();
   });
 });

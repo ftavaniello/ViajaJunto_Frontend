@@ -27,6 +27,7 @@ export const ROUTES = {
   login: "/entrar",
   register: "/criar-conta",
   trips: "/minhas-viagens",
+  favorites: "/favoritos",
   account: "/conta",
 } as const;
 
@@ -53,7 +54,11 @@ export function getNavigation(user: SessionUser | null): Navigation {
   }
 
   return {
-    links: [explore, { href: ROUTES.trips, label: "Minhas viagens" }],
+    links: [
+      explore,
+      { href: ROUTES.trips, label: "Minhas viagens" },
+      { href: ROUTES.favorites, label: "Favoritos" },
+    ],
     actions: [
       { kind: "notifications", label: "Notificações" },
       {

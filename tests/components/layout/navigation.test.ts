@@ -11,10 +11,11 @@ describe("getNavigation", () => {
     expect(nav.actions.map((action) => action.label)).toEqual(["Entrar", "Criar conta"]);
   });
 
-  it("offers Explorar, Minhas viagens, notificações, conta and Sair to signed-in users", () => {
+  it("offers Explorar, Minhas viagens, Favoritos, notificações, conta and Sair to signed-in users", () => {
     const nav = getNavigation(user);
 
-    expect(nav.links.map((link) => link.label)).toEqual(["Explorar", "Minhas viagens"]);
+    expect(nav.links.map((link) => link.label)).toEqual(["Explorar", "Minhas viagens", "Favoritos"]);
+    expect(nav.links.find((link) => link.label === "Favoritos")?.href).toBe("/favoritos");
     expect(nav.actions.map((action) => action.kind)).toEqual(["notifications", "account", "logout"]);
   });
 

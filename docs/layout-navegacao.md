@@ -9,7 +9,7 @@ O componente `AppHeader`, em `src/components/layout/AppHeader.tsx`, apresenta a 
 | Estado | Navegação | Ações |
 | --- | --- | --- |
 | Visitante | Explorar | Entrar, Criar conta |
-| Usuário autenticado | Explorar, Minhas viagens | Notificações, Conta (com as iniciais do nome), Sair |
+| Usuário autenticado | Explorar, Minhas viagens, Favoritos | Notificações, Conta (com as iniciais do nome), Sair |
 
 As regras ficam em `src/components/layout/navigation.ts` (`getNavigation`), separadas da apresentação e cobertas por testes. As rotas previstas estão em `ROUTES`; cada página é entregue pela própria issue e, até lá, o link leva à página 404 padrão.
 
