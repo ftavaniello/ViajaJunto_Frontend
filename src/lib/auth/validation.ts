@@ -41,20 +41,31 @@ export function validateLogin(input: LoginInput): FieldErrors<LoginInput> {
   return errors;
 }
 
-export function validateRegister(input: RegisterInput): FieldErrors<RegisterInput> {
-  const errors: FieldErrors<RegisterInput> = {};
+function validateName(value: string): string | undefined {
+  const name = value.trim();
+  if (!name) return "Informe seu nome.";
+  if (name.length < NAME_MIN_LENGTH) return `O nome deve ter pelo menos ${NAME_MIN_LENGTH} caracteres.`;
+  if (name.length > NAME_MAX_LENGTH) return `O nome deve ter no máximo ${NAME_MAX_LENGTH} caracteres.`;
+  return undefined;
+}
 
-  const name = input.name.trim();
-  if (!name) {
-    errors.name = "Informe seu nome.";
-  } else if (name.length < NAME_MIN_LENGTH) {
-    errors.name = `O nome deve ter pelo menos ${NAME_MIN_LENGTH} caracteres.`;
-  } else if (name.length > NAME_MAX_LENGTH) {
-    errors.name = `O nome deve ter no máximo ${NAME_MAX_LENGTH} caracteres.`;
-  }
+export type ProfileInput = { name: string; email: string };
+
+/** Same name and email rules as the sign-up (UpdateUserDto mirrors RegisterDto). */
+export function validateProfile(input: ProfileInput): FieldErrors<ProfileInput> {
+  const errors: FieldErrors<ProfileInput> = {};
+
+  const name = validateName(input.name);
+  if (name) errors.name = name;
 
   const email = validateEmail(input.email);
   if (email) errors.email = email;
+
+  return errors;
+}
+
+export function validateRegister(input: RegisterInput): FieldErrors<RegisterInput> {
+  const errors: FieldErrors<RegisterInput> = validateProfile(input);
 
   if (!input.password) {
     errors.password = "Informe uma senha.";

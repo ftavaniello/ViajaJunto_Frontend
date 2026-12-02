@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateLogin, validateRegister } from "@/lib/auth/validation";
+import { validateLogin, validateProfile, validateRegister } from "@/lib/auth/validation";
 
 const validRegister = { name: "Ana Souza", email: "ana@example.com", password: "viaja-junto-2026" };
 
@@ -67,5 +67,23 @@ describe("validateRegister", () => {
   it("rejects emails over 254 characters", () => {
     const email = `${"a".repeat(250)}@x.com`;
     expect(validateRegister({ ...validRegister, email }).email).toMatch(/no máximo 254/);
+  });
+});
+
+describe("validateProfile", () => {
+  it("accepts a name and an email", () => {
+    expect(validateProfile({ name: "Ana Souza", email: "ana@example.com" })).toEqual({});
+  });
+
+  it("uses the same rules as the sign-up", () => {
+    expect(validateProfile({ name: " ", email: "" })).toEqual({
+      name: "Informe seu nome.",
+      email: "Informe seu e-mail.",
+    });
+    expect(validateProfile({ name: "A", email: "ana@" })).toEqual({
+      name: "O nome deve ter pelo menos 2 caracteres.",
+      email: "Informe um e-mail válido.",
+    });
+    expect(validateProfile({ name: "a".repeat(81), email: "ana@example.com" }).name).toMatch(/no máximo 80/);
   });
 });

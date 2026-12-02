@@ -1,0 +1,232 @@
+.page {
+  width: min(100% - 2 * var(--space-4), 60rem);
+  margin: 0 auto;
+  padding: var(--space-8) 0 var(--space-16);
+}
+
+/* Identity */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.identity {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-heading);
+  overflow-wrap: anywhere;
+}
+
+.email {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.badge {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-subtle);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Sections */
+.layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-heading);
+}
+
+.sectionMeta,
+.sectionText {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.sectionMeta {
+  font-size: var(--font-size-sm);
+}
+
+/* Profile form */
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.formFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.notice {
+  margin: 0;
+  color: var(--color-success);
+}
+
+.notice:empty {
+  display: none;
+}
+
+.formError {
+  margin: 0;
+  color: var(--color-error);
+}
+
+/* Visited countries */
+.countries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.country {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.flag {
+  display: block;
+  flex: none;
+  width: 2.25rem;
+  height: 1.5rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--color-border-subtle);
+}
+
+.flagFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+}
+
+.countryName {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.countryMeta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Account deletion */
+.danger {
+  border-color: var(--color-error-surface);
+}
+
+.danger .dangerButton {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.danger .dangerButton:hover:not(:disabled) {
+  border-color: var(--color-error);
+  background: var(--color-error-surface);
+}
+
+.danger .dangerSolid,
+.danger .dangerSolid:hover:not(:disabled) {
+  border-color: var(--color-error);
+  background: var(--color-error);
+  color: var(--color-on-primary);
+}
+
+.dialogText {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .page {
+    width: min(100% - 2 * var(--space-6), 60rem);
+    padding-top: var(--space-12);
+  }
+
+  .avatar {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .section {
+    padding: var(--space-6);
+  }
+
+  /* Account data and deletion on the left, visited countries on the right. */
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "profile countries"
+      "danger countries";
+    align-items: start;
+  }
+
+  .layout > :nth-child(1) { grid-area: profile; }
+  .layout > :nth-child(2) { grid-area: countries; }
+  .layout > :nth-child(3) { grid-area: danger; }
+}
