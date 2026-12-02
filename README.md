@@ -79,6 +79,7 @@ npm run start   # inicia a versão compilada após o build
 - `src/app/page.tsx`: página da rota inicial (`/`).
 - `src/app/layout.tsx`: estrutura compartilhada pelas páginas (cabeçalho e área de conteúdo); consulte [layout e navegação](docs/layout-navegacao.md).
 - `src/app/entrar` e `src/app/criar-conta`: telas de login e cadastro; consulte [autenticação](docs/autenticacao.md).
+- `src/app/conta` e `src/features/account/`: tela de perfil (dados da conta, países visitados com bandeira e exclusão da conta).
 - `src/components/layout/`: cabeçalho e regras de navegação.
 - `src/components/auth/`: formulários e card das telas de acesso.
 - `src/lib/auth/`: sessão (`session.ts`), Server Actions de login, cadastro e saída (`actions.ts`), validação e mensagens de erro.
