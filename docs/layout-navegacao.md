@@ -17,7 +17,7 @@ As regras ficam em `src/components/layout/navigation.ts` (`getNavigation`), sepa
 - No celular (abaixo de 48rem), as opções ficam em um painel aberto pelo botão "Menu". O painel fecha com Esc (devolvendo o foco ao botão) e ao navegar para outra página.
 - Entrar e Criar conta são links com o visual de `Button` (secundário e primário), reutilizando `Button.module.css`.
 - Sair é um botão dentro de um formulário que chama a Server Action `logout`, com o mesmo visual dos links. Ele encerra a sessão e leva à página inicial. Na demonstração `/componentes/navegacao`, o botão também é real e encerra a sessão atual.
-- Notificações é, por enquanto, um link para `/notificacoes`. O painel no cabeçalho e o contador de não lidas dependem da integração com `GET /notifications` e `GET /notifications/unread-count` e ficam para a issue de notificações; nenhum número fictício é exibido.
+- Notificações é um botão com sino que abre um painel pequeno no próprio cabeçalho (`NotificationsPanel`); não há página separada. O sino mostra quantas notificações não lidas existem (`GET /notifications/unread-count`), atualizado ao carregar a página, ao navegar, quando a aba volta a ficar visível e a cada 60 segundos. O painel lista as mais recentes, com as não lidas primeiro (`GET /notifications`, 10 por vez com "Carregar mais"); abrir uma notificação a marca como lida e leva à viagem quando houver uma, e "Marcar todas como lidas" limpa o contador. O painel fecha com Esc (devolvendo o foco ao sino), com clique fora ou ao navegar; no celular, abre dentro do menu e o Esc fecha só o painel. Os textos de cada tipo ficam em `src/features/notifications/describe.ts`. Na demonstração `/componentes/navegacao`, o painel não carrega dados reais.
 
 ## Estado de autenticação
 
