@@ -34,6 +34,7 @@ const ExplorarPage = (await import("@/app/explorar/page")).default;
 const DestinationPage = (await import("@/app/explorar/destinos/[id]/page")).default;
 const TouristSpotPage = (await import("@/app/explorar/pontos/[id]/page")).default;
 const HomePage = (await import("@/app/page")).default;
+const Loading = (await import("@/app/loading")).default;
 const FavoritosPage = (await import("@/app/favoritos/page")).default;
 const favoritosMetadata = (await import("@/app/favoritos/page")).metadata;
 
@@ -105,5 +106,13 @@ describe("/", () => {
     render(<HomePage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "ViajaJunto" })).toBeTruthy();
+  });
+});
+
+describe("loading", () => {
+  it("shows a page loading state while a route loads", () => {
+    render(<Loading />);
+
+    expect(screen.getByRole("status").textContent).toBe("Carregando...");
   });
 });

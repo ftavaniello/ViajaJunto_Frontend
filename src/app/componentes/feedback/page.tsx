@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { EmptyState, ErrorState, LoadingState } from "@/components/ui/Feedback";
+import { EmptyState, ErrorState, LoadingState, PageLoadingState } from "@/components/ui/Feedback";
 import styles from "./page.module.css";
 
 export default function FeedbackPage() {
@@ -18,6 +18,10 @@ export default function FeedbackPage() {
       <section className={styles.section} aria-labelledby="loading-title">
         <h2 id="loading-title">Carregamento</h2>
         <LoadingState message="Carregando viagens..." />
+      </section>
+      <section className={styles.section} aria-labelledby="page-loading-title">
+        <h2 id="page-loading-title">Carregamento de página</h2>
+        <PageLoadingState message="Carregando suas viagens..." />
       </section>
       <section className={styles.section} aria-labelledby="error-title">
         <h2 id="error-title">Erro</h2>

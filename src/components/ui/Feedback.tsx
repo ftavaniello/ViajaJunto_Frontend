@@ -20,6 +20,19 @@ export function LoadingState({ message = "Carregando..." }: LoadingStateProps) {
   );
 }
 
+/**
+ * Loading state for a whole page: fills the content area below the header
+ * and centers a larger indicator, so it stays visible while a route loads.
+ */
+export function PageLoadingState({ message = "Carregando..." }: LoadingStateProps) {
+  return (
+    <div className={styles.pageLoading} role="status">
+      <span className={styles.pageSpinner} aria-hidden="true" />
+      <span className={styles.pageMessage}>{message}</span>
+    </div>
+  );
+}
+
 export function ErrorState({ title, description, action }: MessageProps) {
   return (
     <section className={styles.errorContainer}>

@@ -1,7 +1,6 @@
-import { LoadingState } from "@/components/ui/Feedback";
+import { PageLoadingState } from "@/components/ui/Feedback";
 import { CatalogDetail } from "./CatalogDetail";
 import type { CatalogKind } from "./catalog";
-import styles from "./explore.module.css";
 
 type CatalogDetailRouteProps = {
   params: Promise<{ id: string }>;
@@ -22,9 +21,5 @@ export async function CatalogDetailRoute({ params, kind }: CatalogDetailRoutePro
 
 /** Shown while the id is read; matches the screen's own loading state. */
 export function CatalogDetailFallback() {
-  return (
-    <div className={styles.page}>
-      <LoadingState message="Carregando lugar..." />
-    </div>
-  );
+  return <PageLoadingState message="Carregando lugar..." />;
 }

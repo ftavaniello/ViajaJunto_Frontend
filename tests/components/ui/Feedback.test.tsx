@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { EmptyState, ErrorState, LoadingState } from "@/components/ui/Feedback";
+import { EmptyState, ErrorState, LoadingState, PageLoadingState } from "@/components/ui/Feedback";
 
 describe("LoadingState", () => {
   it("announces a default message in a status region", () => {
@@ -14,6 +14,22 @@ describe("LoadingState", () => {
     render(<LoadingState message="Carregando viagens..." />);
 
     expect(screen.getByRole("status").textContent).toBe("Carregando viagens...");
+  });
+});
+
+describe("PageLoadingState", () => {
+  it("announces a default message in a status region", () => {
+    render(<PageLoadingState />);
+
+    expect(screen.getByRole("status").textContent).toBe("Carregando...");
+  });
+
+  it("uses the given message and hides the indicator from screen readers", () => {
+    render(<PageLoadingState message="Carregando suas viagens..." />);
+
+    const status = screen.getByRole("status");
+    expect(status.textContent).toBe("Carregando suas viagens...");
+    expect(status.querySelector('[aria-hidden="true"]')).toBeTruthy();
   });
 });
 

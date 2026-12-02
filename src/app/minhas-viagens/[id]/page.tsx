@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { LoadingState } from "@/components/ui/Feedback";
+import { PageLoadingState } from "@/components/ui/Feedback";
 import { TripDetail } from "@/features/trips/TripDetail";
 
 type Props = {
@@ -13,5 +13,5 @@ async function TripDetailRoute({ params, searchParams }: Props) {
 }
 
 export default function Page(props: Props) {
-  return <Suspense fallback={<LoadingState message="Carregando viagem..." />}><TripDetailRoute {...props} /></Suspense>;
+  return <Suspense fallback={<PageLoadingState message="Carregando viagem..." />}><TripDetailRoute {...props} /></Suspense>;
 }

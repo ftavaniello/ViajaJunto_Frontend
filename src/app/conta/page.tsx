@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { ROUTES } from "@/components/layout/navigation";
-import { ErrorState, LoadingState } from "@/components/ui/Feedback";
+import { ErrorState, PageLoadingState } from "@/components/ui/Feedback";
 import { AccountPage } from "@/features/account/AccountPage";
 import { loadProfile, loadVisitedCountries } from "@/features/account/data";
 import { RetryButton } from "@/features/account/RetryButton";
@@ -27,7 +27,7 @@ async function AuthenticatedAccount() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<LoadingState message="Carregando seu perfil..." />}>
+    <Suspense fallback={<PageLoadingState message="Carregando seu perfil..." />}>
       <AuthenticatedAccount />
     </Suspense>
   );
