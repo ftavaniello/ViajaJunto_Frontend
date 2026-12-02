@@ -1,0 +1,19 @@
+.root { margin-top: var(--space-4); }
+.stops { display: flex; flex-direction: column; gap: var(--space-6); padding: 0; margin: var(--space-6) 0 0; list-style: none; }
+.stop { padding: var(--space-6); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
+.stopHeader, .activityHeader, .activity { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+.stop h3, .stop h4 { margin: 0; }
+.stop p { margin: var(--space-2) 0 0; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.controls { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.activities { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); }
+.activityHeader { align-items: center; }
+.activityList { list-style: none; padding: 0; margin: var(--space-3) 0 0; }
+.activity { padding: var(--space-4) 0; border-top: 1px solid var(--color-border-subtle); }
+.notice { color: var(--color-success); }
+.error { color: var(--color-error) !important; }
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.selectField { display: flex; flex-direction: column; gap: var(--space-2); }
+.selectField label { font-weight: var(--font-weight-semibold); }
+.selectField select, .selectField input { width: 100%; min-height: 3rem; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-text-muted); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font: inherit; }
+.selectField select:focus-visible, .selectField input:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+@media (max-width: 35rem) { .stop { padding: var(--space-4); } }

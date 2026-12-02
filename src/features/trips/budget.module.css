@@ -1,0 +1,24 @@
+.root { margin-top: var(--space-4); }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.heading p, .empty, .hint, .categories p { color: var(--color-text-muted); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-4); margin: var(--space-6) 0 0; }
+.summary div { padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface); }
+.summary dt { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.summary dd { margin: var(--space-2) 0 0; color: var(--color-text); font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.progress, .categories { margin-top: var(--space-8); }
+.progressHeading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.progress h3, .categories h3 { margin: 0; font-size: var(--font-size-lg); }
+.progress progress { display: block; width: 100%; height: 0.75rem; margin-top: var(--space-3); accent-color: var(--color-primary); }
+.root .warning { color: var(--color-error); }
+.root .notice { color: var(--color-success); }
+.root .error { color: var(--color-error); }
+.categories ul { padding: 0; margin: var(--space-4) 0 0; list-style: none; border-top: 1px solid var(--color-border-subtle); }
+.categories li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border-subtle); }
+.categories li div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); color: var(--color-text-muted); }
+.categories li div span { text-align: center; }
+@media (max-width: 35rem) { .categories li { grid-template-columns: 1fr; } .categories li div { grid-template-columns: 1fr; } .categories li div span { text-align: left; } }
+.form { display: flex; flex-direction: column; gap: var(--space-2); }
+.form label { font-weight: var(--font-weight-semibold); }
+.form input { min-height: 3rem; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-text-muted); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font: inherit; }
+.form input:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.form p { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
