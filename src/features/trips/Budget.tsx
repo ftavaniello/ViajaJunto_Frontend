@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { ErrorState, LoadingState } from "@/components/ui/Feedback";
 import { getBudget, saveBudget, type BudgetSummary } from "./budget-actions";
+import { Expenses } from "./Expenses";
 import styles from "./budget.module.css";
 
 type LoadResult = { key: string; data?: BudgetSummary; error?: string };
@@ -13,7 +14,7 @@ const categories: Record<string, string> = {
   MONUMENT: "Monumentos", HISTORICAL: "Históricos", ENTERTAINMENT: "Entretenimento", OTHER: "Outros",
 };
 
-export function Budget({ tripId, canEdit }: { tripId: string; canEdit: boolean }) {
+export function Budget({ tripId, creatorId, canEdit }: { tripId: string; creatorId: string; canEdit: boolean }) {
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<LoadResult | null>(null);
   const [open, setOpen] = useState(false);
@@ -81,6 +82,7 @@ export function Budget({ tripId, canEdit }: { tripId: string; canEdit: boolean }
           <div><span>Previsto: {money(item.planned)}</span><span>Registrado: {money(item.spent)}</span></div>
         </li>)}</ul> : <p>Nenhuma atividade ou despesa registrada por categoria.</p>}
       </section>
+      <Expenses tripId={tripId} creatorId={creatorId} currency={summary.currency} canEdit={canEdit} onChanged={() => setRevision((value) => value + 1)} />
     </>}
     <Dialog open={open} title={summary?.totalValue == null ? "Definir orçamento" : "Editar orçamento"} dismissible={!busy} onClose={() => { if (!busy) setOpen(false); }}
       actions={<><Button variant="secondary" disabled={busy} onClick={() => setOpen(false)}>Cancelar</Button><Button type="submit" form="budget-form" loading={busy}>Salvar</Button></>}>
