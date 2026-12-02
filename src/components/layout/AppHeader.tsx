@@ -6,26 +6,18 @@ import { useEffect, useId, useRef, useState } from "react";
 import { logout } from "@/lib/auth/actions";
 import type { SessionUser } from "@/lib/auth/session";
 import { getNavigation, isActivePath, ROUTES, type NavAction } from "./navigation";
+import { NotificationsPanel } from "./NotificationsPanel";
 import styles from "./AppHeader.module.css";
 
 type AppHeaderProps = {
   /** Signed-in user, or null for visitors. */
   user: SessionUser | null;
+  /** Demo mode (component pages): the notifications panel loads no data. */
+  preview?: boolean;
 };
 
 function cx(...classes: Array<string | false | undefined>) {
   return classes.filter(Boolean).join(" ");
-}
-
-function BellIcon() {
-  return (
-    <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path
-        d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.5A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm0 19a2.5 2.5 0 0 0 2.4-2h-4.8a2.5 2.5 0 0 0 2.4 2Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
 }
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -40,7 +32,9 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-function ActionLink({ action, pathname }: { action: NavAction; pathname: string }) {
+type ActionLinkProps = { action: NavAction; pathname: string; user: SessionUser | null; preview: boolean };
+
+function ActionLink({ action, pathname, user, preview }: ActionLinkProps) {
   if (action.kind === "logout") {
     return (
       <form action={logout}>
@@ -49,6 +43,10 @@ function ActionLink({ action, pathname }: { action: NavAction; pathname: string 
         </button>
       </form>
     );
+  }
+
+  if (action.kind === "notifications") {
+    return user ? <NotificationsPanel userId={user.id} preview={preview} /> : null;
   }
 
   const current = isActivePath(pathname, action.href) ? "page" : undefined;
@@ -65,13 +63,6 @@ function ActionLink({ action, pathname }: { action: NavAction; pathname: string 
           {action.label}
         </Link>
       );
-    case "notifications":
-      return (
-        <Link href={action.href} aria-current={current} className={styles.navLink}>
-          <BellIcon />
-          <span>{action.label}</span>
-        </Link>
-      );
     case "account":
       return (
         <Link href={action.href} aria-current={current} className={styles.navLink}>
@@ -84,7 +75,7 @@ function ActionLink({ action, pathname }: { action: NavAction; pathname: string 
   }
 }
 
-export function AppHeader({ user }: AppHeaderProps) {
+export function AppHeader({ user, preview = false }: AppHeaderProps) {
   const pathname = usePathname();
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -98,7 +89,8 @@ export function AppHeader({ user }: AppHeaderProps) {
     if (!menuOpen) return;
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      // A panel inside the menu (notifications) may have handled this Esc already.
+      if (event.key === "Escape" && !event.defaultPrevented) {
         setOpenOnPath(null);
         toggleRef.current?.focus();
       }
@@ -150,7 +142,7 @@ export function AppHeader({ user }: AppHeaderProps) {
           <ul className={cx(styles.list, styles.actions)} aria-label={user ? "Sua conta" : "Acesso"}>
             {actions.map((action) => (
               <li key={action.kind}>
-                <ActionLink action={action} pathname={pathname} />
+                <ActionLink action={action} pathname={pathname} user={user} preview={preview} />
               </li>
             ))}
           </ul>

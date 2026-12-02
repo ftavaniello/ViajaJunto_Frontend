@@ -7,6 +7,12 @@ const { navigation, logout } = vi.hoisted(() => ({ navigation: { pathname: "/" }
 
 vi.mock("next/navigation", () => ({ usePathname: () => navigation.pathname }));
 vi.mock("@/lib/auth/actions", () => ({ logout }));
+vi.mock("@/features/notifications/actions", () => ({
+  getUnreadCount: vi.fn().mockResolvedValue({ data: 0 }),
+  listNotifications: vi.fn(),
+  markAsRead: vi.fn(),
+  markAllAsRead: vi.fn(),
+}));
 
 const { AppHeader } = await import("@/components/layout/AppHeader");
 
@@ -32,7 +38,9 @@ describe("AppHeader", () => {
 
     const account = within(screen.getByRole("list", { name: "Sua conta" }));
     expect(screen.getByRole("link", { name: "Minhas viagens" }).getAttribute("href")).toBe("/minhas-viagens");
-    expect(account.getByRole("link", { name: "Notificações" }).getAttribute("href")).toBe("/notificacoes");
+    // Notificações opens a panel in the header instead of navigating.
+    expect(account.getByRole("button", { name: "Notificações" }).getAttribute("aria-expanded")).toBe("false");
+    expect(account.queryByRole("link", { name: "Notificações" })).toBeNull();
     expect(account.getByRole("link", { name: "Conta" }).textContent).toContain("AS");
     expect(account.getByRole("button", { name: "Sair" }).getAttribute("type")).toBe("submit");
     expect(screen.queryByRole("link", { name: "Entrar" })).toBeNull();
@@ -80,6 +88,20 @@ describe("AppHeader", () => {
 
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(toggle);
+  });
+
+  it("keeps the mobile menu open when Esc closes the notifications panel inside it", async () => {
+    render(<AppHeader user={user} />);
+    const toggle = screen.getByRole("button", { name: "Menu" });
+    await userEvent.click(toggle);
+    const bell = screen.getByRole("button", { name: "Notificações" });
+    await userEvent.click(bell);
+
+    await userEvent.keyboard("{Escape}");
+
+    expect(bell.getAttribute("aria-expanded")).toBe("false");
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(document.activeElement).toBe(bell);
   });
 
   it("closes the menu after navigating to another page", async () => {

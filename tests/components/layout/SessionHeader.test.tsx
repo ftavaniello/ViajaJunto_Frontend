@@ -6,6 +6,12 @@ const { getSession } = vi.hoisted(() => ({ getSession: vi.fn() }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 vi.mock("@/lib/auth/actions", () => ({ logout: vi.fn() }));
+vi.mock("@/features/notifications/actions", () => ({
+  getUnreadCount: vi.fn().mockResolvedValue({ data: 0 }),
+  listNotifications: vi.fn(),
+  markAsRead: vi.fn(),
+  markAllAsRead: vi.fn(),
+}));
 vi.mock("@/lib/auth/session", () => ({ getSession }));
 
 const { SessionHeader, SessionHeaderFallback } = await import("@/components/layout/SessionHeader");

@@ -28,7 +28,7 @@ export default function NavegacaoPage() {
         <h2 id="signed-in">Usuário autenticado</h2>
         <p>Exemplo ilustrativo; não representa dados da API.</p>
         <div className={styles.frame}>
-          <AppHeader user={exampleUser} />
+          <AppHeader user={exampleUser} preview />
         </div>
       </section>
     </div>

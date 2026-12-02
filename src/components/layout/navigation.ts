@@ -6,7 +6,9 @@ export type NavLink = {
 };
 
 export type NavAction =
-  | { kind: "login" | "register" | "notifications"; href: string; label: string }
+  | { kind: "login" | "register"; href: string; label: string }
+  /** Opens the notifications panel in the header; there is no separate page. */
+  | { kind: "notifications"; label: string }
   | { kind: "account"; href: string; label: string; initials: string }
   /** Submits the logout Server Action instead of navigating. */
   | { kind: "logout"; label: string };
@@ -25,7 +27,6 @@ export const ROUTES = {
   login: "/entrar",
   register: "/criar-conta",
   trips: "/minhas-viagens",
-  notifications: "/notificacoes",
   account: "/conta",
 } as const;
 
@@ -54,7 +55,7 @@ export function getNavigation(user: SessionUser | null): Navigation {
   return {
     links: [explore, { href: ROUTES.trips, label: "Minhas viagens" }],
     actions: [
-      { kind: "notifications", href: ROUTES.notifications, label: "Notificações" },
+      { kind: "notifications", label: "Notificações" },
       {
         kind: "account",
         href: ROUTES.account,

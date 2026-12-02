@@ -5,6 +5,12 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/componentes/navegacao" }));
 vi.mock("@/lib/auth/actions", () => ({ logout: vi.fn() }));
+vi.mock("@/features/notifications/actions", () => ({
+  getUnreadCount: vi.fn().mockResolvedValue({ data: 0 }),
+  listNotifications: vi.fn(),
+  markAsRead: vi.fn(),
+  markAllAsRead: vi.fn(),
+}));
 
 const BotoesPage = (await import("@/app/componentes/botoes/page")).default;
 const CamposPage = (await import("@/app/componentes/campos/page")).default;
