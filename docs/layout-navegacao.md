@@ -9,10 +9,11 @@ O componente `AppHeader`, em `src/components/layout/AppHeader.tsx`, apresenta a 
 | Estado | Navegação | Ações |
 | --- | --- | --- |
 | Visitante | Explorar | Entrar, Criar conta |
-| Usuário autenticado | Explorar, Minhas viagens | Notificações, Conta (com as iniciais do nome), Sair |
+| Usuário autenticado | Explorar, Minhas viagens, Favoritos | Notificações, Conta (com as iniciais do nome), Sair |
 
 As regras ficam em `src/components/layout/navigation.ts` (`getNavigation`), separadas da apresentação e cobertas por testes. As rotas previstas estão em `ROUTES`; cada página é entregue pela própria issue e, até lá, o link leva à página 404 padrão.
 
+- No desktop, a barra ocupa a largura toda: a marca fica na borda esquerda, os links principais (Explorar, Minhas viagens, Favoritos) ficam centralizados e as ações (Notificações, Conta, Sair ou Entrar, Criar conta) ficam na borda direita. Entre 48rem e 64rem, Notificações e Conta mostram só o sino e o avatar; o texto continua disponível para leitores de tela.
 - A página atual é marcada com `aria-current="page"` e indicada por cor e por uma barra, sem depender apenas da cor.
 - No celular (abaixo de 48rem), as opções ficam em um painel aberto pelo botão "Menu". O painel fecha com Esc (devolvendo o foco ao botão) e ao navegar para outra página.
 - Entrar e Criar conta são links com o visual de `Button` (secundário e primário), reutilizando `Button.module.css`.
