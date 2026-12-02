@@ -1,0 +1,171 @@
+.root {
+  position: relative;
+}
+
+.bell {
+  position: relative;
+  display: inline-flex;
+  /* Room for the badge, which overflows the bell to the right. */
+  margin-right: var(--space-2);
+}
+
+/* Count on the bell; the number is repeated as text for screen readers. */
+.badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.6rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-error);
+  color: var(--color-on-primary);
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1rem;
+  text-align: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Mobile: the panel opens inline inside the header menu, full width. */
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-heading);
+}
+
+.markAll {
+  min-height: 2.75rem;
+  padding: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  width: 100%;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--color-surface-subtle);
+}
+
+.item:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.item[data-unread="true"] {
+  background: var(--color-surface-subtle);
+}
+
+/* Unread items: dot plus bold text, so the state does not rely on color alone. */
+.dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.45rem;
+  border-radius: var(--radius-full);
+}
+
+.item[data-unread="true"] .dot {
+  background: var(--color-primary);
+}
+
+.item[data-unread="true"] .text {
+  font-weight: var(--font-weight-semibold);
+}
+
+.body {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.text {
+  overflow-wrap: anywhere;
+}
+
+.detail,
+.time {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.detail {
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+}
+
+/* Desktop: a floating panel aligned to the right edge of the bell. */
+@media (min-width: 48rem) {
+  .panel {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    z-index: 20;
+    width: min(24rem, calc(100vw - 2 * var(--space-4)));
+    max-height: min(32rem, calc(100vh - 6rem));
+    margin-top: 0;
+    overflow-y: auto;
+    box-shadow: var(--shadow-dialog);
+  }
+}
