@@ -19,7 +19,7 @@ function localDateTime(value: string | null) {
   return new Date(parsed.getTime() - parsed.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 }
 
-export function Itinerary({ tripId, currency, canEdit }: { tripId: string; currency: string; canEdit: boolean }) {
+export function Itinerary({ tripId, currency, canEdit, startDate, endDate }: { tripId: string; currency: string; canEdit: boolean; startDate?: string | null; endDate?: string | null }) {
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<LoadResult | null>(null);
   const [dialog, setDialog] = useState<DialogState>(null);
@@ -67,6 +67,13 @@ export function Itinerary({ tripId, currency, canEdit }: { tripId: string; curre
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!dialog || dialog.kind === "remove" || busy) return;
+    const start = startDate?.slice(0, 10);
+    const end = endDate?.slice(0, 10);
+    if (dialog.kind === "stop" && [arrival, departure].some((value) => value && ((start && value < start) || (end && value > end)))) {
+      const period = start && end ? `de ${day(start)} a ${day(end)}` : start ? `a partir de ${day(start)}` : `até ${day(end!)}`;
+      setError(`As datas do destino devem estar dentro do período da viagem: ${period}.`);
+      return;
+    }
     setBusy(true); setError(""); setNotice("");
     try {
       const response = dialog.kind === "stop"

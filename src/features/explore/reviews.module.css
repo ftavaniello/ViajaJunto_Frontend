@@ -1,0 +1,22 @@
+.actions { max-width: 52rem; margin-bottom: var(--space-6); }
+.actions p { margin: var(--space-2) 0; }
+.actions a { color: var(--color-primary); }
+.ownReview { padding: var(--space-4) var(--space-6); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
+.reviewHeader { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.reviewHeader span { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+.reviewHeader span span { color: #8a6200; }
+.reviewActions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.reviewAction { min-height: 2.5rem; padding: var(--space-1) var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); }
+.reviewAction > span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.reviewAction svg { width: 1rem; height: 1rem; }
+.ownReview p { overflow-wrap: anywhere; }
+.hint { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.form { display: grid; gap: var(--space-6); }
+.ratings { border: 0; padding: 0; margin: 0; }
+.ratings legend, .field label { font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); }
+.ratings > div { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.ratings label { display: inline-flex; gap: var(--space-1); align-items: center; }
+.field { display: grid; }
+.field textarea { width: 100%; padding: var(--space-3); font: inherit; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); resize: vertical; }
+.field textarea:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.error { color: var(--color-error); }

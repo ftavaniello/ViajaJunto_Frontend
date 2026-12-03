@@ -10,6 +10,7 @@ import { CardGrid } from "@/components/ui/Card";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/Feedback";
 import { FavoriteButton } from "@/features/favorites/FavoriteButton";
 import { CatalogCard } from "./CatalogCard";
+import { ReviewActions } from "./ReviewActions";
 import {
   categoryLabels,
   formatPlace,
@@ -43,6 +44,7 @@ export function CatalogDetail({ id, kind }: { id: string; kind: CatalogKind }) {
   const [detail, setDetail] = useState<CatalogDetailData | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [ownReviewId, setOwnReviewId] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -84,7 +86,7 @@ export function CatalogDetail({ id, kind }: { id: string; kind: CatalogKind }) {
           )}
           <LocationSection detail={detail} kind={kind} />
           {kind === "destinations" && <RelatedSpots destinationId={id} />}
-          <ReviewsSection reviews={detail.latestReviews ?? []} total={detail.reviewCount} />
+          <ReviewsSection reviews={detail.latestReviews ?? []} total={detail.reviewCount} kind={kind} placeId={id} onChanged={() => setAttempt((value) => value + 1)} ownReviewId={ownReviewId} onOwnReviewChange={setOwnReviewId} />
         </>
       )}
     </div>
@@ -247,10 +249,12 @@ function RelatedSpots({ destinationId }: { destinationId: string }) {
   );
 }
 
-function ReviewsSection({ reviews, total }: { reviews: CatalogReview[]; total: number }) {
+function ReviewsSection({ reviews, total, kind, placeId, onChanged, ownReviewId, onOwnReviewChange }: { reviews: CatalogReview[]; total: number; kind: CatalogKind; placeId: string; onChanged: () => void; ownReviewId: string | null; onOwnReviewChange: (id: string | null) => void }) {
+  const otherReviews = reviews.filter((review) => review.id !== ownReviewId);
   return (
     <section className={styles.section} aria-labelledby="avaliacoes">
       <h2 id="avaliacoes">Avaliações</h2>
+      <ReviewActions kind={kind} placeId={placeId} onChanged={onChanged} onOwnReviewChange={onOwnReviewChange} />
       {reviews.length === 0 ? (
         <EmptyState title="Nenhuma avaliação ainda" description="As avaliações deste lugar aparecerão aqui." />
       ) : (
@@ -261,7 +265,7 @@ function ReviewsSection({ reviews, total }: { reviews: CatalogReview[]; total: n
             </p>
           )}
           <ul className={styles.reviews}>
-            {reviews.map((review) => (
+            {otherReviews.map((review) => (
               <li key={review.id}>
                 <article className={styles.review}>
                   <header className={styles.reviewHeader}>
