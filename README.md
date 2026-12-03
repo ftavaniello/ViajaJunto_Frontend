@@ -1,11 +1,23 @@
 # ViajaJunto — Frontend
 
-Base do frontend do ViajaJunto, criada com Next.js (App Router), React e TypeScript.
+Frontend do ViajaJunto, aplicação para explorar destinos e planejar viagens em grupo. Desenvolvido com Next.js (App Router), React e TypeScript, o projeto consome a API do backend para autenticação e dados da aplicação.
+
+## Funcionalidades
+
+- Explorar destinos e pontos turísticos, buscar lugares, visualizar detalhes e avaliações e salvar favoritos.
+- Criar conta, entrar, editar o perfil e consultar países visitados.
+- Criar viagens, entrar com código de convite e acompanhar o status.
+- Organizar destinos e atividades no roteiro; definir orçamento e registrar despesas com divisão entre participantes.
+- Gerenciar participantes e permissões e acompanhar notificações.
+- Criar, editar e excluir a própria avaliação, conforme as regras da API.
+
+Para testar as funcionalidades em sequência, consulte o [roteiro de teste de fluxo](docs/teste-fluxo.md).
 
 ## Pré-requisitos
 
-- Node.js 22.14.0 ou superior (a versão de referência do grupo está em `.nvmrc`).
+- Node.js **22.22.2 ou superior na linha 22**. A versão 22.14.0 indicada atualmente em `.nvmrc` não atende às exigências de todas as dependências de teste; atualize a versão local antes de instalar.
 - npm, incluído na instalação do Node.js.
+- Backend ViajaJunto configurado e em execução, com banco migrado. Para os dados de exemplo, siga as instruções de seed da versão do backend utilizada.
 
 ## Como executar
 
@@ -74,9 +86,11 @@ npm run build   # compila a versão de produção
 npm run start   # inicia a versão compilada após o build
 ```
 
-## Estrutura inicial
+## Estrutura do projeto
 
 - `src/app/page.tsx`: página da rota inicial (`/`).
+- `src/features/explore/`: exploração, detalhes e avaliações de destinos e pontos turísticos.
+- `src/features/trips/`: viagens, roteiro, participantes, orçamento e despesas.
 - `src/app/layout.tsx`: estrutura compartilhada pelas páginas (cabeçalho e área de conteúdo); consulte [layout e navegação](docs/layout-navegacao.md).
 - `src/app/entrar` e `src/app/criar-conta`: telas de login e cadastro; consulte [autenticação](docs/autenticacao.md).
 - `src/app/conta` e `src/features/account/`: tela de perfil (dados da conta, países visitados com bandeira e exclusão da conta).
@@ -94,4 +108,4 @@ npm run start   # inicia a versão compilada após o build
 - `tests/`: todos os testes (Vitest), espelhando a estrutura de `src/`. Por exemplo, o teste de `src/components/ui/Button.tsx` fica em `tests/components/ui/Button.test.tsx`. `tests/setup.ts` prepara o ambiente e `tests/fixtures/` guarda dados de exemplo usados só nos testes. Testes de componentes (`.test.tsx`) rodam em jsdom com Testing Library; os demais (`.test.ts`), em Node.
 - `public/`: arquivos estáticos.
 
-O Next.js usa pastas e arquivos em `src/app` para definir rotas. A organização de componentes e serviços será detalhada conforme as funcionalidades forem planejadas.
+O Next.js usa pastas e arquivos em `src/app` para definir rotas. Componentes de interface e chamadas compartilhadas ficam em `src/components` e `src/lib`; as funcionalidades ficam em `src/features`.
