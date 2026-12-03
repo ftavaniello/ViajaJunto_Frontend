@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { getInitials } from "@/components/layout/navigation";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { ErrorState, LoadingState } from "@/components/ui/Feedback";
@@ -8,6 +9,27 @@ import { changePermission, getInviteCode, getParticipants, removeParticipant, ty
 import styles from "./participants.module.css";
 
 type LoadResult = { key: string; data?: ParticipantsPage; error?: string };
+type Role = "OWNER" | Participant["permission"];
+
+const roles: Record<Role, { label: string; description: string }> = {
+  OWNER: { label: "Criador", description: "Criou a viagem e gerencia os participantes." },
+  EDITOR: { label: "Editor", description: "Pode alterar o roteiro e o orçamento." },
+  VIEWER: { label: "Visualizador", description: "Pode consultar a viagem." },
+};
+
+function Person({ name, role, children }: { name: string | null; role: Role; children?: ReactNode }) {
+  return <li className={styles.card}>
+    <span className={styles.avatar} data-role={role} aria-hidden="true">{name ? getInitials(name) : "?"}</span>
+    <div className={styles.person}>
+      <div className={styles.nameRow}>
+        <strong className={styles.name}>{name ?? "Nome indisponível"}</strong>
+        {!children && <span className={styles.role} data-role={role}>{roles[role].label}</span>}
+      </div>
+      <p className={styles.roleDescription}>{roles[role].description}</p>
+    </div>
+    {children && <div className={styles.controls}>{children}</div>}
+  </li>;
+}
 
 export function Participants({ tripId, creatorId, isOwner }: { tripId: string; creatorId: string; isOwner: boolean }) {
   const [page, setPage] = useState(1);
@@ -70,30 +92,35 @@ export function Participants({ tripId, creatorId, isOwner }: { tripId: string; c
     finally { setBusy(null); }
   }
 
+  const people = current?.data && current.data.meta.totalPages <= 1 ? current.data.members.length + 1 : null;
+
   return <div className={styles.root}>
-    {isOwner && <div className={styles.invite}>
-      <p>Compartilhe o código para convidar alguém para a viagem.</p>
-      {!invite ? <Button variant="text" loading={inviteBusy} onClick={loadInvite}>Mostrar código de convite</Button> : <div className={styles.inviteCode}><strong>{invite}</strong><Button variant="text" onClick={copyInvite}>Copiar código</Button></div>}
+    {isOwner && <section className={styles.invite} aria-labelledby="convidar-pessoas">
+      <div>
+        <h3 id="convidar-pessoas">Convidar pessoas</h3>
+        <p>Compartilhe o código. Quem receber usa Entrar com código em Minhas viagens e entra como visualizador.</p>
+      </div>
+      {!invite ? <Button variant="secondary" loading={inviteBusy} onClick={loadInvite}>Mostrar código de convite</Button> : <div className={styles.inviteCode}><strong className={styles.code}>{invite}</strong><Button variant="secondary" onClick={copyInvite}>Copiar código</Button></div>}
       {inviteError && <p role="alert" className={styles.error}>{inviteError}</p>}
-      {copyMessage && <p role="status">{copyMessage}</p>}
-    </div>}
+      {copyMessage && <p role="status" className={styles.copyMessage}>{copyMessage}</p>}
+    </section>}
     {notice && <p role="status" className={styles.notice}>{notice}</p>}
     {actionError && <p role="alert" className={styles.error}>{actionError}</p>}
     {!current && <LoadingState message="Carregando participantes..." />}
     {current?.error && <ErrorState title="Não foi possível carregar os participantes" description={current.error} action={<Button variant="text" onClick={() => setRevision((value) => value + 1)}>Tentar novamente</Button>} />}
     {current?.data && <>
+      {people !== null && <p className={styles.count}>{people} {people === 1 ? "pessoa" : "pessoas"} nesta viagem</p>}
       <ul className={styles.list} aria-label="Participantes da viagem">
-        <li className={styles.row}><div><strong>{current.data.creator ?? "Nome indisponível"}</strong><span>Criador</span></div></li>
-        {current.data.members.map((member) => <li className={styles.row} key={member.id}>
-          <div><strong>{member.name ?? "Nome indisponível"}</strong>{!isOwner && <span>{member.permission === "EDITOR" ? "Editor" : "Visualizador"}</span>}</div>
-          {isOwner && <div className={styles.controls}>
+        <Person name={current.data.creator} role="OWNER" />
+        {current.data.members.map((member) => <Person key={member.id} name={member.name} role={member.permission}>
+          {isOwner ? <>
             <label className={styles.srOnly} htmlFor={`permission-${member.id}`}>Permissão de {member.name ?? "participante"}</label>
             <select id={`permission-${member.id}`} value={member.permission} disabled={busy !== null} onChange={(event) => update(member, event.target.value as "EDITOR" | "VIEWER")}><option value="EDITOR">Editor</option><option value="VIEWER">Visualizador</option></select>
             <Button variant="text" aria-label={`Remover ${member.name ?? "participante"}`} disabled={busy !== null} onClick={() => setRemoving(member)}>Remover</Button>
-          </div>}
-        </li>)}
+          </> : undefined}
+        </Person>)}
       </ul>
-      {current.data.members.length === 0 && <p className={styles.empty}>Ainda não há outros participantes nesta viagem.</p>}
+      {current.data.members.length === 0 && <p className={styles.empty}>Ainda não há outros participantes nesta viagem.{isOwner && " Use o código de convite acima para chamar o grupo."}</p>}
       {current.data.meta.totalPages > 1 && <div className={styles.pagination}><Button variant="secondary" disabled={!current.data.meta.hasPrevious} onClick={() => setPage((value) => value - 1)}>Anterior</Button><span>Página {page} de {current.data.meta.totalPages}</span><Button variant="secondary" disabled={!current.data.meta.hasNext} onClick={() => setPage((value) => value + 1)}>Próxima</Button></div>}
     </>}
     <Dialog open={removing !== null} title="Remover participante" dismissible={busy === null} onClose={() => { if (!busy) setRemoving(null); }}
