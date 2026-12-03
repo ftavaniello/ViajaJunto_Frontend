@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), patch: vi.fn(), delete: vi.fn(), put: vi.fn(), token: vi.fn() }));
 vi.mock("@/lib/api", () => ({ api: mocks, isApiError: (error: unknown) => typeof error === "object" && error !== null && "status" in error }));
 vi.mock("@/lib/auth/session", () => ({ getSessionToken: mocks.token }));
-import { createTrip, joinTrip, listTrips } from "@/features/trips/actions";
+import { createTrip, joinTrip, listTrips, updateTripColor } from "@/features/trips/actions";
 import { changePermission, removeParticipant } from "@/features/trips/participant-actions";
 import { saveBudget } from "@/features/trips/budget-actions";
 import { reorderStops, saveActivity, saveStop } from "@/features/trips/itinerary-actions";
@@ -20,6 +20,24 @@ describe("ações de viagens", () => {
     mocks.post.mockResolvedValue({ id: "t" });
     await createTrip({ name: " Serra ", description: "", startDate: "", endDate: "" });
     expect(mocks.post).toHaveBeenCalledWith("/trips", { name: "Serra" }, { token: "jwt" });
+  });
+  it("envia a cor escolhida ao criar a viagem", async () => {
+    mocks.post.mockResolvedValue({ id: "t" });
+    await createTrip({ name: "Serra", description: "", startDate: "", endDate: "", color: "GREEN" });
+    expect(mocks.post).toHaveBeenCalledWith("/trips", { name: "Serra", color: "GREEN" }, { token: "jwt" });
+  });
+  it("altera e remove a cor da viagem", async () => {
+    mocks.patch.mockResolvedValue({ id: "t" });
+    await updateTripColor("t", "PURPLE");
+    expect(mocks.patch).toHaveBeenCalledWith("/trips/t", { color: "PURPLE" }, { token: "jwt" });
+    await updateTripColor("t", null);
+    expect(mocks.patch).toHaveBeenLastCalledWith("/trips/t", { color: null }, { token: "jwt" });
+  });
+  it("rejeita cor inválida e explica quando só o criador pode alterar", async () => {
+    expect(await updateTripColor("t", "BLACK" as never)).toEqual({ error: "Selecione uma cor válida." });
+    expect(mocks.patch).not.toHaveBeenCalled();
+    mocks.patch.mockRejectedValue({ status: 403 });
+    expect(await updateTripColor("t", "RED")).toEqual({ error: "Somente quem criou a viagem pode alterar a cor." });
   });
   it("rejeita data final anterior à inicial", async () => {
     expect(await createTrip({ name: "Serra", description: "", startDate: "2026-12-05", endDate: "2026-12-01" })).toHaveProperty("error");

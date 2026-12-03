@@ -7,7 +7,9 @@ import { Dialog } from "@/components/ui/Dialog";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/Feedback";
 import { FormField } from "@/components/ui/FormField";
 import { createTrip, joinTrip, listTrips } from "./actions";
-import { roleLabels, statusLabels, type TripPage, type TripStatus } from "./types";
+import { TripColorPicker, tripColorClass } from "./TripColor";
+import { TripStatusBadge } from "./TripStatusBadge";
+import { roleLabels, statusLabels, type TripColor, type TripPage, type TripStatus } from "./types";
 import styles from "./trips.module.css";
 
 type ListResult = { key: string; data?: TripPage; error?: string };
@@ -31,6 +33,7 @@ export function TripsPage() {
   const [description, setDescription] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [color, setColor] = useState<TripColor | null>(null);
   const [code, setCode] = useState("");
   const key = JSON.stringify([status, page, revision]);
   const current = result?.key === key ? result : null;
@@ -58,7 +61,7 @@ export function TripsPage() {
     let response;
     try {
       response = dialog === "create"
-        ? await createTrip({ name, description, startDate, endDate })
+        ? await createTrip({ name, description, startDate, endDate, color })
         : await joinTrip(code);
     } catch {
       setBusy(false);
@@ -69,7 +72,7 @@ export function TripsPage() {
     if (response.error) { setFormError(response.error); return; }
     setNotice(dialog === "create" ? "Viagem criada com sucesso." : "Você entrou na viagem com sucesso.");
     setDialog(null);
-    setName(""); setDescription(""); setStartDate(""); setEndDate(""); setCode("");
+    setName(""); setDescription(""); setStartDate(""); setEndDate(""); setColor(null); setCode("");
     setStatus(""); setPage(1); setRevision((value) => value + 1);
   }
 
@@ -96,7 +99,7 @@ export function TripsPage() {
       {current?.data && current.data.data.length === 0 && <EmptyState title={status ? "Nenhuma viagem neste status" : "Você ainda não tem viagens"} description={status ? "Escolha outro filtro para ver suas viagens." : "Crie uma viagem ou entre em uma usando um código de convite."} />}
       {current?.data && current.data.data.length > 0 && <>
         <CardGrid aria-label="Minhas viagens">
-          {current.data.data.map((trip) => <Card key={trip.id} href={`/minhas-viagens/${encodeURIComponent(trip.id)}`} title={trip.name} eyebrow={statusLabels[trip.status]} footer={<span>{roleLabels[trip.role]}</span>}>
+          {current.data.data.map((trip) => <Card key={trip.id} className={trip.color ? [styles.tagged, tripColorClass(trip.color)].join(" ") : undefined} href={`/minhas-viagens/${encodeURIComponent(trip.id)}`} title={trip.name} eyebrow={<TripStatusBadge status={trip.status} />} footer={<span>{roleLabels[trip.role]}</span>}>
             {trip.description && <p>{trip.description}</p>}
             <p>{trip.startDate && trip.endDate ? `${formatDate(trip.startDate)} a ${formatDate(trip.endDate)}` : trip.startDate ? `A partir de ${formatDate(trip.startDate)}` : trip.endDate ? `Até ${formatDate(trip.endDate)}` : "Datas ainda não definidas"}</p>
           </Card>)}
@@ -115,6 +118,7 @@ export function TripsPage() {
             <FormField label="Nome da viagem" value={name} onChange={(event) => setName(event.target.value)} minLength={2} maxLength={120} required />
             <FormField label="Descrição" value={description} onChange={(event) => setDescription(event.target.value)} maxLength={2000} />
             <div className={styles.dates}><FormField type="date" label="Data de início" value={startDate} onChange={(event) => setStartDate(event.target.value)} /><FormField type="date" label="Data de fim" value={endDate} onChange={(event) => setEndDate(event.target.value)} /></div>
+            <TripColorPicker value={color} onChange={setColor} disabled={busy} />
           </>}
           {formError && <p className={styles.formError} role="alert">{formError}</p>}
         </form>

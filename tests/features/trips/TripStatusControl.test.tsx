@@ -20,6 +20,7 @@ describe("alteração de status", () => {
     await user.click(within(dialog).getByRole("button", { name: "Salvar" }));
     await waitFor(() => expect(mocks.update).toHaveBeenCalledWith("trip", "COMPLETED"));
     expect(mocks.refresh).toHaveBeenCalledOnce();
+    expect(screen.queryByText("Status atualizado.")).toBeNull();
   });
   it("mostra erro sem fechar o diálogo", async () => {
     mocks.update.mockResolvedValue({ error: "Não foi possível alterar." });

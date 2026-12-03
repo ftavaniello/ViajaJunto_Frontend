@@ -1,0 +1,5 @@
+/* Each trip status has its own colour; the label is always written, so colour is not the only cue. */
+.badge { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); line-height: 1.25; }
+.badge[data-status="PLANNING"] { background: var(--color-warning-surface); color: var(--color-warning); }
+.badge[data-status="CONFIRMED"] { background: var(--color-success-surface); color: var(--color-success); }
+.badge[data-status="COMPLETED"] { background: var(--color-surface-subtle); color: var(--color-primary); }

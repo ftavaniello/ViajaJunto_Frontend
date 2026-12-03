@@ -2,7 +2,7 @@
 
 import { api, isApiError } from "@/lib/api";
 import { getSessionToken } from "@/lib/auth/session";
-import type { Trip, TripPage, TripStatus } from "./types";
+import type { Trip, TripColor, TripPage, TripStatus } from "./types";
 
 type Result<T> = { data: T; error?: never } | { data?: never; error: string };
 
@@ -32,7 +32,7 @@ export async function listTrips(status: TripStatus | "", page: number): Promise<
   } catch (error) { return { error: message(error) }; }
 }
 
-export async function createTrip(input: { name: string; description: string; startDate: string; endDate: string }): Promise<Result<Trip>> {
+export async function createTrip(input: { name: string; description: string; startDate: string; endDate: string; color?: TripColor | null }): Promise<Result<Trip>> {
   const name = input.name.trim();
   if (name.length < 2 || name.length > 120) return { error: "Informe um nome com 2 a 120 caracteres." };
   if (input.description.length > 2000) return { error: "A descrição deve ter até 2.000 caracteres." };
@@ -41,6 +41,7 @@ export async function createTrip(input: { name: string; description: string; sta
     return { data: await api.post<Trip>("/trips", {
       name, ...(input.description.trim() && { description: input.description.trim() }),
       ...(input.startDate && { startDate: input.startDate }), ...(input.endDate && { endDate: input.endDate }),
+      ...(input.color && { color: input.color }),
     }, { token: await token() }) };
   } catch (error) { return { error: message(error) }; }
 }
@@ -57,6 +58,19 @@ export async function updateTripStatus(id: string, status: TripStatus): Promise<
   try { return { data: await api.patch<Trip>(`/trips/${encodeURIComponent(id)}`, { status }, { token: await token() }) }; }
   catch (error) {
     if (isApiError(error) && error.status === 403) return { error: "Somente quem criou a viagem pode alterar o status." };
+    if (isApiError(error) && error.status === 404) return { error: "Esta viagem não está mais disponível." };
+    return { error: message(error) };
+  }
+}
+
+const colors: TripColor[] = ["BLUE", "TEAL", "GREEN", "YELLOW", "ORANGE", "RED", "PINK", "PURPLE"];
+
+/** Changes the colour tag of a trip; null removes it. Only the creator can do this. */
+export async function updateTripColor(id: string, color: TripColor | null): Promise<Result<Trip>> {
+  if (!id || (color !== null && !colors.includes(color))) return { error: "Selecione uma cor válida." };
+  try { return { data: await api.patch<Trip>(`/trips/${encodeURIComponent(id)}`, { color }, { token: await token() }) }; }
+  catch (error) {
+    if (isApiError(error) && error.status === 403) return { error: "Somente quem criou a viagem pode alterar a cor." };
     if (isApiError(error) && error.status === 404) return { error: "Esta viagem não está mais disponível." };
     return { error: message(error) };
   }
