@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import { Activity } from "react";
 import { describe, expect, it } from "vitest";
 import LocationMap from "@/features/explore/LocationMap";
 
@@ -26,5 +27,19 @@ describe("LocationMap", () => {
     expect(screen.getByRole("button", { name: "Aproximar" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Afastar" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Zoom in" })).toBeNull();
+  });
+
+  it("builds the map again when a hidden page is shown again", () => {
+    // Next.js keeps visited pages inside <Activity> and shows them again on return.
+    const map = <LocationMap latitude={-30.03} longitude={-51.23} name="Porto Alegre" zoom={12} />;
+    const { container, rerender } = render(<Activity mode="visible">{map}</Activity>);
+
+    act(() => rerender(<Activity mode="hidden">{map}</Activity>));
+    act(() => rerender(<Activity mode="visible">{map}</Activity>));
+
+    expect(container.querySelectorAll(".leaflet-container")).toHaveLength(1);
+    expect(container.querySelector(".leaflet-tile-pane")).toBeTruthy();
+    expect(container.querySelector(".leaflet-interactive")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Aproximar" })).toBeTruthy();
   });
 });
