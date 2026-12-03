@@ -89,7 +89,7 @@ export function Participants({ tripId, creatorId, isOwner }: { tripId: string; c
           {isOwner && <div className={styles.controls}>
             <label className={styles.srOnly} htmlFor={`permission-${member.id}`}>Permissão de {member.name ?? "participante"}</label>
             <select id={`permission-${member.id}`} value={member.permission} disabled={busy !== null} onChange={(event) => update(member, event.target.value as "EDITOR" | "VIEWER")}><option value="EDITOR">Editor</option><option value="VIEWER">Visualizador</option></select>
-            <Button variant="text" disabled={busy !== null} onClick={() => setRemoving(member)}>Remover<span className={styles.srOnly}> {member.name ?? "participante"}</span></Button>
+            <Button variant="text" aria-label={`Remover ${member.name ?? "participante"}`} disabled={busy !== null} onClick={() => setRemoving(member)}>Remover</Button>
           </div>}
         </li>)}
       </ul>

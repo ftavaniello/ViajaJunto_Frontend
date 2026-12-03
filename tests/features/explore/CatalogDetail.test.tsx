@@ -25,6 +25,12 @@ const { favorites } = vi.hoisted(() => ({
 }));
 vi.mock("@/features/favorites/actions", () => favorites);
 
+vi.mock("@/features/explore/review-actions", () => ({
+  getOwnReview: vi.fn().mockResolvedValue({ data: { signedIn: false, review: null } }),
+  saveReview: vi.fn(),
+  deleteReview: vi.fn(),
+}));
+
 const { CatalogDetail } = await import("@/features/explore/CatalogDetail");
 const { FavoritesProvider } = await import("@/features/favorites/FavoritesProvider");
 
@@ -170,10 +176,11 @@ describe("CatalogDetail — destination", () => {
     });
     render(<CatalogDetail id="d1" kind="destinations" />);
 
-    expect((await screen.findByRole("alert")).textContent).toContain("Não foi possível carregar os pontos turísticos");
+    const spotsSection = within(await screen.findByRole("region", { name: "Pontos turísticos" }));
+    expect((await spotsSection.findByRole("alert")).textContent).toContain("Não foi possível carregar os pontos turísticos");
 
     fail = false;
-    await userEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
+    await userEvent.click(section("Pontos turísticos").getByRole("button", { name: "Tentar novamente" }));
 
     expect(await screen.findByRole("link", { name: "Lago Negro" })).toBeTruthy();
   });

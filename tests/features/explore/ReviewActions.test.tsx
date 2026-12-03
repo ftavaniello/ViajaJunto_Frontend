@@ -32,6 +32,19 @@ describe("avaliações", () => {
     await waitFor(() => expect(mocks.saveReview).toHaveBeenCalledWith("destinations", "d", 5, "Gostei", undefined));
     await waitFor(() => expect(onChanged).toHaveBeenCalledOnce());
   });
+  it("edita a própria avaliação e atualiza os detalhes", async () => {
+    mocks.getOwnReview.mockResolvedValue({ data: { signedIn: true, review: { id: "r", userId: "ana", rating: 4, comment: "Bom" } } });
+    const user = userEvent.setup(); const onChanged = vi.fn();
+    render(<ReviewActions kind="destinations" placeId="d" onChanged={onChanged} />);
+    await user.click(await screen.findByRole("button", { name: "Editar" }));
+    const dialog = screen.getByRole("dialog", { name: "Editar avaliação" });
+    await user.click(within(dialog).getByRole("radio", { name: "5 estrelas" }));
+    const comment = within(dialog).getByRole("textbox", { name: "Comentário (opcional)" });
+    await user.clear(comment); await user.type(comment, "Adorei");
+    await user.click(within(dialog).getByRole("button", { name: "Salvar avaliação" }));
+    await waitFor(() => expect(mocks.saveReview).toHaveBeenCalledWith("destinations", "d", 5, "Adorei", "r"));
+    await waitFor(() => expect(onChanged).toHaveBeenCalledOnce());
+  });
   it("confirma exclusão da própria avaliação", async () => {
     mocks.getOwnReview.mockResolvedValue({ data: { signedIn: true, review: { id: "r", userId: "ana", rating: 4, comment: "Bom" } } });
     const user = userEvent.setup(); const onChanged = vi.fn();

@@ -9,7 +9,7 @@ vi.mock("next/navigation", () => ({ usePathname: () => navigation.pathname }));
 vi.mock("@/lib/auth/actions", () => ({ logout }));
 vi.mock("@/features/notifications/actions", () => ({
   getUnreadCount: vi.fn().mockResolvedValue({ data: 0 }),
-  listNotifications: vi.fn(),
+  listNotifications: vi.fn().mockResolvedValue({ data: { data: [], meta: { hasNext: false } } }),
   markAsRead: vi.fn(),
   markAllAsRead: vi.fn(),
 }));
