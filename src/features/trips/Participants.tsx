@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { getInitials } from "@/components/layout/navigation";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { ErrorState, LoadingState } from "@/components/ui/Feedback";
 import { changePermission, getInviteCode, getParticipants, removeParticipant, type Participant, type ParticipantsPage } from "./participant-actions";
+import { Avatar, type AvatarTone } from "./Avatar";
 import styles from "./participants.module.css";
 
 type LoadResult = { key: string; data?: ParticipantsPage; error?: string };
@@ -17,9 +17,11 @@ const roles: Record<Role, { label: string; description: string }> = {
   VIEWER: { label: "Visualizador", description: "Pode consultar a viagem." },
 };
 
+const tones: Record<Role, AvatarTone> = { OWNER: "accent", EDITOR: "primary", VIEWER: "subtle" };
+
 function Person({ name, role, children }: { name: string | null; role: Role; children?: ReactNode }) {
   return <li className={styles.card}>
-    <span className={styles.avatar} data-role={role} aria-hidden="true">{name ? getInitials(name) : "?"}</span>
+    <Avatar name={name} tone={tones[role]} />
     <div className={styles.person}>
       <div className={styles.nameRow}>
         <strong className={styles.name}>{name ?? "Nome indisponível"}</strong>

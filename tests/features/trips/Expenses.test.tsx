@@ -23,6 +23,16 @@ beforeEach(() => {
 });
 
 describe("despesas da viagem", () => {
+  it("destaca quem tem a receber e quem deve no acerto", async () => {
+    setup(false);
+    const receives = await screen.findByText("A receber");
+    expect(receives.closest("p")?.dataset.state).toBe("receives");
+    expect(receives.closest("p")?.textContent?.replace(/\s/g, " ")).toBe("A receber R$ 15,00");
+    const owes = screen.getByText("Deve");
+    expect(owes.closest("p")?.dataset.state).toBe("owes");
+    expect(screen.getByText("Divisão igual")).toBeTruthy();
+  });
+
   it("apresenta despesa, divisão e transferência sugerida", async () => {
     setup(false);
     expect(await screen.findByText("Almoço")).toBeTruthy();

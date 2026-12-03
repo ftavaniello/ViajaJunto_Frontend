@@ -54,7 +54,10 @@ export async function TripDetail({ id, section }: { id: string; section?: string
         <div className={styles.statusRow}><p className={styles.status}>{statusLabels[trip.status]}</p>{trip.role === "OWNER" && <TripStatusControl tripId={trip.id} status={trip.status} />}</div>
         <h1>{trip.name}</h1>
         {trip.description && <p className={styles.description}>{trip.description}</p>}
-        <div className={styles.meta}><span>{period(trip)}</span><span>Seu papel: {roleLabels[trip.role]}</span></div>
+        <dl className={styles.meta}>
+          <div><dt>Período</dt><dd>{period(trip)}</dd></div>
+          <div><dt>Seu papel</dt><dd>{roleLabels[trip.role]}</dd></div>
+        </dl>
       </header>
       <nav aria-label="Seções da viagem" className={styles.navigation}>
         {sections.map((item) => <Link key={item.id} href={`/minhas-viagens/${encodeURIComponent(id)}?secao=${item.id}`}

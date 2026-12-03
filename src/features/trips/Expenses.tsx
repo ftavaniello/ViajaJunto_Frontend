@@ -6,6 +6,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/Feedback";
 import { FormField } from "@/components/ui/FormField";
 import { deleteExpense, getExpenseBalance, getExpensePeople, getExpenses, saveExpense, type Balance, type Expense, type Person } from "./expense-actions";
+import { Avatar } from "./Avatar";
 import styles from "./expenses.module.css";
 
 const categories: Record<string, string> = { NATURE: "Natureza", BEACH: "Praias", PARK: "Parques", MUSEUM: "Museus", MONUMENT: "Monumentos", HISTORICAL: "Históricos", ENTERTAINMENT: "Entretenimento", OTHER: "Outros" };
@@ -105,9 +106,14 @@ export function Expenses({ tripId, creatorId, currency, canEdit, onChanged }: Pr
       {!currentList && <LoadingState message="Carregando despesas..." />}
       {currentList?.error && <ErrorState title="Não foi possível carregar as despesas" description={currentList.error} action={<Button variant="text" onClick={() => setRevision((value) => value + 1)}>Tentar novamente</Button>} />}
       {currentList?.data?.data.length === 0 && <EmptyState title="Nenhuma despesa registrada" description={canEdit ? "Adicione as despesas realizadas durante a viagem." : "As despesas aparecerão aqui quando forem registradas."} />}
-      {currentList?.data && currentList.data.data.length > 0 && <><ul className={styles.list}>{currentList.data.data.map((expense) => <li key={expense.id} className={styles.row}>
-        <div><strong>{expense.description}</strong><p>Pago por {name(expense.payerId)}{expense.spentOn && ` · ${displayDate(expense.spentOn)}`}{expense.category && ` · ${categories[expense.category] ?? expense.category}`}</p><p>{expense.splitType === "EQUAL" ? "Divisão igual" : "Divisão por valores"}: {expense.shares.map((share) => `${name(share.userId)} (${money(share.amount)})`).join(", ")}</p></div>
-        <div className={styles.rowActions}><strong>{money(expense.amount)}</strong>{canEdit && <><Button variant="text" disabled={!currentPeople?.data || busy} onClick={() => showForm(expense)}>Editar</Button><Button variant="text" disabled={busy} onClick={() => { setError(""); setRemoving(expense); }}>Excluir</Button></>}</div>
+      {currentList?.data && currentList.data.data.length > 0 && <><ul className={styles.list}>{currentList.data.data.map((expense) => <li key={expense.id} className={styles.expense}>
+        <Avatar name={name(expense.payerId)} tone="primary" />
+        <div className={styles.expenseBody}>
+          <strong className={styles.expenseTitle}>{expense.description}</strong>
+          <div className={styles.expenseMeta}><p>Pago por {name(expense.payerId)}{expense.spentOn && ` · ${displayDate(expense.spentOn)}`}</p>{expense.category && <span className={styles.tag}>{categories[expense.category] ?? expense.category}</span>}</div>
+          <div className={styles.split}><span className={styles.splitLabel}>{expense.splitType === "EQUAL" ? "Divisão igual" : "Divisão por valores"}</span><ul className={styles.shares}>{expense.shares.map((share) => <li key={share.userId} className={styles.share}>{name(share.userId)} <strong>{money(share.amount)}</strong></li>)}</ul></div>
+        </div>
+        <div className={styles.expenseSide}><strong className={styles.amount}>{money(expense.amount)}</strong>{canEdit && <div className={styles.rowActions}><Button variant="text" disabled={!currentPeople?.data || busy} onClick={() => showForm(expense)}>Editar</Button><Button variant="text" disabled={busy} onClick={() => { setError(""); setRemoving(expense); }}>Excluir</Button></div>}</div>
       </li>)}</ul>{currentList.data.meta.totalPages > 1 && <div className={styles.pagination}><Button variant="secondary" disabled={!currentList.data.meta.hasPrevious} onClick={() => setPage((value) => value - 1)}>Anterior</Button><span>Página {currentList.data.meta.page} de {currentList.data.meta.totalPages}</span><Button variant="secondary" disabled={!currentList.data.meta.hasNext} onClick={() => setPage((value) => value + 1)}>Próxima</Button></div>}</>}
     </section>
     <section className={styles.settlement} aria-labelledby="settlement-title">
@@ -115,9 +121,20 @@ export function Expenses({ tripId, creatorId, currency, canEdit, onChanged }: Pr
       {!currentBalance && <LoadingState message="Calculando acerto..." />}
       {currentBalance?.error && <ErrorState title="Não foi possível carregar o acerto" description={currentBalance.error} action={<Button variant="text" onClick={() => setRevision((value) => value + 1)}>Tentar novamente</Button>} />}
       {currentBalance?.data && <><p>Os valores abaixo são sugestões de acerto; o pagamento não é registrado aqui.</p>
-        <ul className={styles.list}>{currentBalance.data.balances.map((person) => <li key={person.userId} className={styles.row}><strong>{person.name || "Nome indisponível"}</strong><div className={styles.balanceValues}><span>Pagou: {money(person.paid)}</span><span>Parte: {money(person.owed)}</span><span>{person.net < 0 ? "Deve" : person.net > 0 ? "A receber" : "Saldo"}: {money(Math.abs(person.net))}</span></div></li>)}</ul>
+        <ul className={styles.balances}>{currentBalance.data.balances.map((person) => {
+          const state = person.net < 0 ? "owes" : person.net > 0 ? "receives" : "even";
+          return <li key={person.userId} className={styles.balance} data-state={state}>
+            <div className={styles.balanceHead}><Avatar name={person.name} size="sm" /><strong>{person.name || "Nome indisponível"}</strong></div>
+            <p className={styles.net} data-state={state}>{state === "owes" ? "Deve" : state === "receives" ? "A receber" : "Saldo"} <strong>{money(Math.abs(person.net))}</strong></p>
+            <dl className={styles.balanceValues}><div><dt>Pagou</dt><dd>{money(person.paid)}</dd></div><div><dt>Parte</dt><dd>{money(person.owed)}</dd></div></dl>
+          </li>;
+        })}</ul>
         <h4>Transferências sugeridas</h4>
-        {currentBalance.data.settlements.length ? <ul className={styles.transfers}>{currentBalance.data.settlements.map((transfer, index) => <li key={`${transfer.from}-${transfer.to}-${index}`}>{transfer.fromName || "Nome indisponível"} → {transfer.toName || "Nome indisponível"}: <strong>{money(transfer.amount)}</strong></li>)}</ul> : <p>Nenhum acerto pendente no cálculo atual.</p>}
+        {currentBalance.data.settlements.length ? <ul className={styles.transfers}>{currentBalance.data.settlements.map((transfer, index) => <li key={`${transfer.from}-${transfer.to}-${index}`} className={styles.transfer}>
+          <span className={styles.transferAvatars}><Avatar name={transfer.fromName} size="sm" /><Avatar name={transfer.toName} size="sm" tone="primary" /></span>
+          <span className={styles.transferNames}>{transfer.fromName || "Nome indisponível"} → {transfer.toName || "Nome indisponível"}</span>
+          <strong className={styles.transferAmount}>{money(transfer.amount)}</strong>
+        </li>)}</ul> : <p className={styles.settled}>Nenhum acerto pendente no cálculo atual.</p>}
       </>}
     </section>
     <Dialog open={open} title={editing ? "Editar despesa" : "Adicionar despesa"} dismissible={!busy} onClose={() => { if (!busy) setOpen(false); }} actions={<><Button variant="secondary" disabled={busy} onClick={() => setOpen(false)}>Cancelar</Button><Button type="submit" form="expense-form" loading={busy}>Salvar</Button></>}>

@@ -14,9 +14,6 @@
 /* One card per person: initials, name, role and what the role allows. */
 .list { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .card { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-6); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
-.avatar { display: inline-flex; width: 3rem; height: 3rem; flex: none; align-items: center; justify-content: center; border-radius: var(--radius-full); background: var(--color-surface-subtle); color: var(--color-primary); font-weight: var(--font-weight-bold); }
-.avatar[data-role="OWNER"] { background: var(--color-accent); color: var(--color-on-accent); }
-.avatar[data-role="EDITOR"] { background: var(--color-primary); color: var(--color-on-primary); }
 .person { display: flex; flex: 1 1 14rem; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .nameRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .name { font-size: var(--font-size-lg); overflow-wrap: anywhere; }

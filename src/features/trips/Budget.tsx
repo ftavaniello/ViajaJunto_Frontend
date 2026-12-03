@@ -64,12 +64,12 @@ export function Budget({ tripId, creatorId, canEdit }: { tripId: string; creator
       </div>
       {summary.totalValue == null && <p className={styles.empty}>Nenhum orçamento total definido para esta viagem.</p>}
       <dl className={styles.summary}>
-        <div><dt>Orçamento total</dt><dd>{summary.totalValue == null ? "Não definido" : money(summary.totalValue)}</dd></div>
+        <div data-kind="total"><dt>Orçamento total</dt><dd>{summary.totalValue == null ? "Não definido" : money(summary.totalValue)}</dd></div>
         <div><dt>Custos previstos</dt><dd>{money(summary.planned)}</dd></div>
-        <div><dt>Saldo previsto</dt><dd>{summary.remaining == null ? "Não disponível" : money(summary.remaining)}</dd></div>
+        <div data-kind="remaining" data-negative={summary.remaining != null && summary.remaining < 0 ? "true" : undefined}><dt>Saldo previsto</dt><dd>{summary.remaining == null ? "Não disponível" : money(summary.remaining)}</dd></div>
         <div><dt>Despesas registradas</dt><dd>{money(summary.spent)}</dd></div>
       </dl>
-      {summary.totalValue != null && <div className={styles.progress}>
+      {summary.totalValue != null && <div className={styles.progress} data-over={summary.overBudget ? "true" : undefined}>
         <div className={styles.progressHeading}><h3>Uso previsto do orçamento</h3><span>{percentage == null ? (summary.planned > 0 ? "Acima do orçamento" : "Orçamento de valor zero") : `${percentage.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`}</span></div>
         <progress max={100} value={percentage == null ? (summary.planned > 0 ? 100 : 0) : Math.min(percentage, 100)} aria-label="Proporção do orçamento destinada às atividades planejadas" />
         {summary.overBudget && <p className={styles.warning}>O custo previsto ultrapassa o orçamento.</p>}
@@ -79,7 +79,7 @@ export function Budget({ tripId, creatorId, canEdit }: { tripId: string; creator
         <h3 id="budget-categories-title">Por categoria</h3>
         {visibleCategories && visibleCategories.length > 0 ? <ul>{visibleCategories.map((item) => <li key={item.category}>
           <strong>{categories[item.category] ?? item.category}</strong>
-          <div><span>Previsto: {money(item.planned)}</span><span>Registrado: {money(item.spent)}</span></div>
+          <dl><div><dt>Previsto</dt><dd>{money(item.planned)}</dd></div><div><dt>Registrado</dt><dd>{money(item.spent)}</dd></div></dl>
         </li>)}</ul> : <p>Nenhuma atividade ou despesa registrada por categoria.</p>}
       </section>
       <Expenses tripId={tripId} creatorId={creatorId} currency={summary.currency} canEdit={canEdit} onChanged={() => setRevision((value) => value + 1)} />
