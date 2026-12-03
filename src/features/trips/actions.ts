@@ -51,3 +51,13 @@ export async function joinTrip(code: string): Promise<Result<Trip>> {
   try { return { data: await api.post<Trip>("/trips/join", { code: normalized }, { token: await token() }) }; }
   catch (error) { return { error: message(error) }; }
 }
+
+export async function updateTripStatus(id: string, status: TripStatus): Promise<Result<Trip>> {
+  if (!id || !["PLANNING", "CONFIRMED", "COMPLETED"].includes(status)) return { error: "Selecione um status válido." };
+  try { return { data: await api.patch<Trip>(`/trips/${encodeURIComponent(id)}`, { status }, { token: await token() }) }; }
+  catch (error) {
+    if (isApiError(error) && error.status === 403) return { error: "Somente quem criou a viagem pode alterar o status." };
+    if (isApiError(error) && error.status === 404) return { error: "Esta viagem não está mais disponível." };
+    return { error: message(error) };
+  }
+}

@@ -1,0 +1,5 @@
+.options { display: grid; gap: var(--space-3); padding: 0; border: 0; margin: 0; }
+.options legend { font-weight: var(--font-weight-semibold); margin-bottom: var(--space-3); }
+.options label { display: flex; align-items: center; gap: var(--space-2); }
+.error { color: var(--color-error); }
+.notice { color: var(--color-success); font-size: var(--font-size-sm); }

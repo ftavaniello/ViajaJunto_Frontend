@@ -7,6 +7,7 @@ import { roleLabels, statusLabels, type Trip } from "./types";
 import { Participants } from "./Participants";
 import { Itinerary } from "./Itinerary";
 import { Budget } from "./Budget";
+import { TripStatusControl } from "./TripStatusControl";
 import styles from "./trip-detail.module.css";
 
 const sections = [
@@ -50,7 +51,7 @@ export async function TripDetail({ id, section }: { id: string; section?: string
       action={!inaccessible && <a className={styles.retry} href={`/minhas-viagens/${encodeURIComponent(id)}`}>Tentar novamente</a>}
     /> : <>
       <header className={styles.header}>
-        <p className={styles.status}>{statusLabels[trip.status]}</p>
+        <div className={styles.statusRow}><p className={styles.status}>{statusLabels[trip.status]}</p>{trip.role === "OWNER" && <TripStatusControl tripId={trip.id} status={trip.status} />}</div>
         <h1>{trip.name}</h1>
         {trip.description && <p className={styles.description}>{trip.description}</p>}
         <div className={styles.meta}><span>{period(trip)}</span><span>Seu papel: {roleLabels[trip.role]}</span></div>
@@ -61,7 +62,7 @@ export async function TripDetail({ id, section }: { id: string; section?: string
       </nav>
       <section className={styles.section} aria-labelledby="trip-section-title">
         <h2 id="trip-section-title">{current.label}</h2>
-        {current.id === "participantes" ? <Participants tripId={trip.id} creatorId={trip.createdBy} isOwner={trip.role === "OWNER"} /> : current.id === "roteiro" ? <Itinerary tripId={trip.id} currency={trip.currency} canEdit={trip.role !== "VIEWER"} /> : <Budget tripId={trip.id} creatorId={trip.createdBy} canEdit={trip.role !== "VIEWER"} />}
+        {current.id === "participantes" ? <Participants tripId={trip.id} creatorId={trip.createdBy} isOwner={trip.role === "OWNER"} /> : current.id === "roteiro" ? <Itinerary tripId={trip.id} currency={trip.currency} canEdit={trip.role !== "VIEWER"} startDate={trip.startDate} endDate={trip.endDate} /> : <Budget tripId={trip.id} creatorId={trip.createdBy} canEdit={trip.role !== "VIEWER"} />}
       </section>
     </>}
   </main>;
