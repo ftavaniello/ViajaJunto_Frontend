@@ -1,0 +1,24 @@
+.page {
+  width: min(100% - 2 * var(--space-8), 52rem);
+  margin: 0 auto;
+  padding: var(--space-16) 0;
+}
+
+.page h1 {
+  margin: var(--space-2) 0;
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-heading);
+}
+
+.page p {
+  color: var(--color-text-muted);
+}
+
+.page .eyebrow {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.status {
+  min-height: 1.6em;
+}

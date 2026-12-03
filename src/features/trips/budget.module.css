@@ -1,0 +1,39 @@
+.root { margin-top: var(--space-4); }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.heading p, .empty, .hint, .categories p { color: var(--color-text-muted); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-4); margin: var(--space-6) 0 0; }
+.summary > div { padding: var(--space-4) var(--space-6); border: 1px solid var(--color-border-subtle); border-top: 4px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.summary > div[data-kind="total"] { border-color: var(--color-primary); border-top-color: var(--color-primary); background: var(--color-surface-subtle); }
+.summary > div[data-kind="remaining"] { border-top-color: var(--color-success); }
+.summary > div[data-kind="remaining"][data-negative="true"] { border-top-color: var(--color-error); }
+.summary dt { color: var(--color-text-muted); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+.summary dd { margin: var(--space-2) 0 0; color: var(--color-text); font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-heading); overflow-wrap: anywhere; }
+.summary > div[data-kind="total"] dd { color: var(--color-primary); }
+.summary > div[data-kind="remaining"][data-negative="true"] dd { color: var(--color-error); }
+.progress { margin-top: var(--space-6); padding: var(--space-6); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
+.categories { margin-top: var(--space-8); }
+.progressHeading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.progressHeading span { color: var(--color-primary); font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); }
+.progress[data-over="true"] .progressHeading span { color: var(--color-error); }
+.progress h3, .categories h3 { margin: 0; font-size: var(--font-size-lg); }
+.progress progress { display: block; width: 100%; height: 1rem; margin-top: var(--space-4); overflow: hidden; border: 0; border-radius: var(--radius-full); background: var(--color-surface-subtle); appearance: none; }
+.progress progress::-webkit-progress-bar { border-radius: var(--radius-full); background: var(--color-surface-subtle); }
+.progress progress::-webkit-progress-value { border-radius: var(--radius-full); background: var(--color-primary); }
+.progress progress::-moz-progress-bar { border-radius: var(--radius-full); background: var(--color-primary); }
+.progress[data-over="true"] progress::-webkit-progress-value { background: var(--color-error); }
+.progress[data-over="true"] progress::-moz-progress-bar { background: var(--color-error); }
+.root .progress .warning { margin: var(--space-3) 0 0; font-weight: var(--font-weight-semibold); }
+.root .warning { color: var(--color-error); }
+.root .notice { color: var(--color-success); }
+.root .error { color: var(--color-error); }
+.categories ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); padding: 0; margin: var(--space-4) 0 0; list-style: none; }
+.categories li { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); overflow-wrap: anywhere; }
+.categories li > strong { font-size: var(--font-size-lg); }
+.categories dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.categories dt { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.categories dd { margin: 0; font-weight: var(--font-weight-semibold); }
+.form { display: flex; flex-direction: column; gap: var(--space-2); }
+.form label { font-weight: var(--font-weight-semibold); }
+.form input { min-height: 3rem; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-text-muted); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font: inherit; }
+.form input:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.form p { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
