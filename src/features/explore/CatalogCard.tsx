@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Card } from "@/components/ui/Card";
 import { FavoriteButton } from "@/features/favorites/FavoriteButton";
 import { useFavorites } from "@/features/favorites/FavoritesProvider";
+import { AddToTripButton } from "@/features/trips/AddToTripButton";
 import { categoryLabels, type CatalogItem, type CatalogKind } from "./catalog";
 import styles from "./explore.module.css";
 
@@ -26,6 +27,7 @@ export function CatalogCard({ item, kind }: { item: CatalogItem; kind: CatalogKi
             </span>
           )}
           <FavoriteButton kind={kind} id={item.id} name={item.name} />
+          <AddToTripButton kind={kind} id={item.id} name={item.name} />
         </>
       ) : undefined}
     >

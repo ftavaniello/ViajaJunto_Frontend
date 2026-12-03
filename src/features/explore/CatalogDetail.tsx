@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { CardGrid } from "@/components/ui/Card";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/Feedback";
 import { FavoriteButton } from "@/features/favorites/FavoriteButton";
+import { AddToTripButton } from "@/features/trips/AddToTripButton";
 import { CatalogCard } from "./CatalogCard";
 import { ReviewActions } from "./ReviewActions";
 import {
@@ -116,6 +117,7 @@ function DetailHeader({ detail, kind }: { detail: CatalogDetailData; kind: Catal
           <span className={styles.ratingCount}>Ainda sem avaliações</span>
         )}
         <FavoriteButton kind={kind} id={detail.id} name={detail.name} />
+        <AddToTripButton kind={kind} id={detail.id} name={detail.name} />
       </div>
     </header>
   );
